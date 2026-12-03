@@ -20,14 +20,17 @@ const onScroll = () => nav?.classList.toggle("is-stuck", window.scrollY > 8);
 onScroll();
 window.addEventListener("scroll", onScroll, { passive: true });
 
-// Reveal on scroll
+// Reveal on scroll — progressive enhancement: content is visible by default.
 const targets = document.querySelectorAll(".reveal");
-if ("IntersectionObserver" in window) {
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const io = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
+          // The class only plays a one-shot animation; remove it afterwards so
+          // an interrupted or unsupported animation can never hide content.
           entry.target.classList.add("in");
+          window.setTimeout(() => entry.target.classList.remove("in"), 800);
           io.unobserve(entry.target);
         }
       }
@@ -35,8 +38,6 @@ if ("IntersectionObserver" in window) {
     { rootMargin: "0px 0px -12% 0px", threshold: 0.08 }
   );
   targets.forEach((el) => io.observe(el));
-} else {
-  targets.forEach((el) => el.classList.add("in"));
 }
 
 // Copy checksum
