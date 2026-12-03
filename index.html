@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BetterFlix — a cinema-dark catalogue for Windows</title>
+<meta name="description" content="BetterFlix is a keyboard-first desktop catalogue for movies and series. Razor-sharp posters, instant search, watch history that follows you. Free for Windows 10 and 11.">
+<meta name="theme-color" content="#07070c">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="stylesheet" href="styles.css">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BetterFlix">
+<meta property="og:title" content="BetterFlix — a cinema-dark catalogue for Windows">
+<meta property="og:description" content="Keyboard-first browsing, razor-sharp posters and a watch history that follows you. Free for Windows 10 and 11.">
+<meta property="og:url" content="https://cflixdev-projects.github.io/betterflix-site/">
+<meta property="og:image" content="https://cflixdev-projects.github.io/betterflix-site/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BetterFlix — a cinema-dark catalogue for Windows">
+<meta name="twitter:description" content="Keyboard-first browsing, razor-sharp posters and a watch history that follows you.">
+<meta name="twitter:image" content="https://cflixdev-projects.github.io/betterflix-site/assets/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "BetterFlix",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "softwareVersion": "1.1.0",
+  "downloadUrl": "https://github.com/cflixdev-projects/betterflix-site/releases/download/v1.1.0-win/BetterFlix-Setup-1.1.0.exe",
+  "fileSize": "22.4MB",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "CflixDev" }
+}
+</script>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="ambient" aria-hidden="true">
+  <span class="orb orb-a"></span>
+  <span class="orb orb-b"></span>
+</div>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="BetterFlix home">
+      <img src="assets/icon.png" alt="" width="30" height="30">
+      <span>BetterFlix</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#shortcuts">Shortcuts</a>
+      <a href="#download">Download</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="#download">Get 1.1.0</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><i class="live"></i> Version 1.1.0 — out now</span>
+        <h1>Your next watch,<br><em>one keystroke away.</em></h1>
+        <p class="lead">A cinema-dark catalogue for movies and series. Instant search, poster art that stays razor-sharp, and a watch history that follows you across devices.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#download">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.2 4.4v7.1H3zM11.4 4.2 21 2.8v8.7h-9.6zM3 12.8h7.2v7.1L3 18.8zM11.4 12.8H21v8.7l-9.6-1.4z"/></svg>
+            Download for Windows
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/cflixdev-projects/betterflix-site/releases/download/v1.1.0-win/BetterFlix-v1.1.0-WIN.rar">Portable build</a>
+        </div>
+        <p class="micro">v1.1.0 · 22.4&nbsp;MB · Windows 10/11 · 64-bit<br>Free. No ads. No account needed.</p>
+      </div>
+
+      <div class="mock-wrap" aria-hidden="true">
+        <div class="mock-glow"></div>
+        <div class="app-window" id="appWindow">
+          <div class="app-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="app-bar-title">BetterFlix</span>
+            <span class="app-bar-ver">1.1.0</span>
+          </div>
+          <div class="app-shell">
+            <aside class="rail">
+              <span class="rail-item is-active"></span>
+              <span class="rail-item"></span>
+              <span class="rail-item"></span>
+              <span class="rail-item"></span>
+              <span class="rail-dot"></span>
+            </aside>
+            <div class="stage">
+              <div class="stage-top">
+                <div class="tabs"><b>Filme</b><span>Serien</span></div>
+                <div class="mini-search">
+                  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+                  <span>Search</span>
+                  <kbd>Ctrl F</kbd>
+                </div>
+              </div>
+              <div class="banner">
+                <div class="banner-copy">
+                  <span class="banner-tag">Trending</span>
+                  <strong>Nightfall</strong>
+                  <span class="banner-meta">2026 · Sci-Fi · 2h 06m</span>
+                </div>
+                <span class="banner-play">
+                  <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
+                </span>
+              </div>
+              <div class="row">
+                <div class="row-head"><span>Continue watching</span><i></i></div>
+                <div class="cards">
+                  <span class="card" style="--h:262"><i class="prog" style="--p:62%"></i></span>
+                  <span class="card" style="--h:318"><i class="prog" style="--p:24%"></i></span>
+                  <span class="card" style="--h:18"><i class="prog" style="--p:81%"></i></span>
+                  <span class="card" style="--h:200"><i class="prog" style="--p:12%"></i></span>
+                  <span class="card" style="--h:286"><i class="prog" style="--p:47%"></i></span>
+                  <span class="card" style="--h:344"><i class="prog" style="--p:90%"></i></span>
+                </div>
+              </div>
+              <div class="row row-last">
+                <div class="row-head"><span>Because you watched</span><i></i></div>
+                <div class="cards">
+                  <span class="card" style="--h:36"></span>
+                  <span class="card" style="--h:168"></span>
+                  <span class="card" style="--h:222"></span>
+                  <span class="card" style="--h:104"></span>
+                  <span class="card" style="--h:292"></span>
+                  <span class="card" style="--h:12"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="icon-chip"><img src="assets/icon.png" alt="" width="64" height="64"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats wrap" aria-label="At a glance">
+    <div class="stat"><strong>1.1.0</strong><span>current release</span></div>
+    <div class="stat"><strong>22.4 MB</strong><span>installer size</span></div>
+    <div class="stat"><strong>720×1040</strong><span>poster masters</span></div>
+    <div class="stat"><strong>0</strong><span>accounts required</span></div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">01 — Why BetterFlix</span>
+        <h2>Small app. Serious habits.</h2>
+        <p>Everything is tuned for one thing: getting from “what should I watch?” to watching, without friction.</p>
+      </div>
+      <div class="features">
+        <article class="feature reveal">
+          <span class="f-icon"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="2.5"/><path d="M6 9.5h.01M9 9.5h.01M12 9.5h.01M15 9.5h.01M18 9.5h.01M6.5 14.5h11"/></svg></span>
+          <h3>Keyboard-first by design</h3>
+          <p>Search, history, episodes, seasons — all on shortcuts. Every binding is yours to change in Settings.</p>
+        </article>
+        <article class="feature reveal">
+          <span class="f-icon"><svg viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.4-5.9"/><path d="M3.5 4.5V7h2.6"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+          <h3>History that remembers</h3>
+          <p>Resume the exact episode you stopped at. Sign in and the same history is waiting on your other devices.</p>
+        </article>
+        <article class="feature reveal">
+          <span class="f-icon"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="m3.5 15.5 4.2-3.6 3.3 2.7 3.4-3.9 6.1 5.3"/><circle cx="9" cy="9" r="1.4"/></svg></span>
+          <h3>Posters without compromise</h3>
+          <p>Artwork is cached at 720×1040 and drawn from the master — no upscaled mush, even with cards at 200%.</p>
+        </article>
+        <article class="feature reveal">
+          <span class="f-icon"><svg viewBox="0 0 24 24"><path d="M4 12V6.5A2.5 2.5 0 0 1 6.5 4H12l8 8-8.5 8.5z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg></span>
+          <h3>Instant, local-first search</h3>
+          <p>Categories and artwork are cached to disk, so the home screen opens before you’ve finished sitting down.</p>
+        </article>
+        <article class="feature reveal">
+          <span class="f-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/></svg></span>
+          <h3>Focus that follows you</h3>
+          <p>The trending row eases into focus as you browse, so the screen always tells you where you are.</p>
+        </article>
+        <article class="feature reveal">
+          <span class="f-icon"><svg viewBox="0 0 24 24"><path d="M12 3.5 4.5 6.8v5.4c0 4.2 3.1 7.2 7.5 8.3 4.4-1.1 7.5-4.1 7.5-8.3V6.8z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span>
+          <h3>Install your way</h3>
+          <p>Just for you, or for every account on the PC. Either way the app itself runs as a normal user — never elevated.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section keys-sec" id="shortcuts">
+    <div class="wrap keys-grid">
+      <div class="keys-copy reveal">
+        <span class="eyebrow">02 — Muscle memory</span>
+        <h2>Driven, not clicked.</h2>
+        <p>BetterFlix was built around a keyboard and a remote-sized attention span. Learn five keys and the mouse becomes optional.</p>
+        <ul class="key-list">
+          <li><kbd>Ctrl</kbd><kbd>F</kbd><span>Search the catalogue</span></li>
+          <li><kbd>Ctrl</kbd><kbd>H</kbd><span>Open your history</span></li>
+          <li><kbd>Ctrl</kbd><kbd>→</kbd><span>Next episode</span></li>
+          <li><kbd>Ctrl</kbd><kbd>,</kbd><span>Settings &amp; keybinds</span></li>
+        </ul>
+      </div>
+      <div class="keyboard reveal" aria-hidden="true">
+        <div class="kb-glow"></div>
+        <div class="kb-row"><span class="key wide">Ctrl</span><span class="key">F</span><span class="key">H</span><span class="key">,</span><span class="key">M</span></div>
+        <div class="kb-row"><span class="key wide">Ctrl</span><span class="key">←</span><span class="key">→</span><span class="key">↑</span><span class="key">⏎</span></div>
+        <div class="kb-row kb-row-dim"><span class="key wide">Shift</span><span class="key">←</span><span class="key">→</span><span class="key">Tab</span></div>
+        <span class="kb-caption">every binding rebindable</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="download">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">03 — Download</span>
+        <h2>Take it to the big screen.</h2>
+        <p>One installer, two ways to install, no bundled extras. The portable build is there if you’d rather not install at all.</p>
+      </div>
+
+      <div class="dl-grid">
+        <article class="dl-card dl-main reveal">
+          <div class="dl-card-head">
+            <span class="badge">Recommended</span>
+            <span class="dl-size">22.4 MB</span>
+          </div>
+          <h3>Windows installer</h3>
+          <p class="dl-desc">Adds BetterFlix to the Start Menu, optionally to the Desktop, and registers a clean uninstaller.</p>
+          <ul class="check-list">
+            <li>Windows 10 / 11, 64-bit</li>
+            <li>Install for all users or just you</li>
+            <li>No admin rights needed for a per-user install</li>
+            <li>Automatic update check inside the app</li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="https://github.com/cflixdev-projects/betterflix-site/releases/download/v1.1.0-win/BetterFlix-Setup-1.1.0.exe">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.2 4.4v7.1H3zM11.4 4.2 21 2.8v8.7h-9.6zM3 12.8h7.2v7.1L3 18.8zM11.4 12.8H21v8.7l-9.6-1.4z"/></svg>
+            Download Setup.exe
+          </a>
+          <p class="dl-foot">Version 1.1.0 · <a href="https://github.com/cflixdev-projects/betterflix-site/releases">release notes</a></p>
+        </article>
+
+        <article class="dl-card reveal">
+          <div class="dl-card-head">
+            <span class="badge badge-quiet">No install</span>
+            <span class="dl-size">24.5 MB</span>
+          </div>
+          <h3>Portable build</h3>
+          <p class="dl-desc">Extract the archive anywhere and run <code>AppflixQt.exe</code>. Settings and history stay in your AppData folder, exactly like the installed version.</p>
+          <ul class="check-list">
+            <li>Carry it on a USB stick</li>
+            <li>Keep the Qt DLLs next to the EXE</li>
+            <li>Same binary and version as the installer</li>
+          </ul>
+          <a class="btn btn-ghost btn-block" href="https://github.com/cflixdev-projects/betterflix-site/releases/download/v1.1.0-win/BetterFlix-v1.1.0-WIN.rar">Download .rar</a>
+          <p class="dl-foot">SHA-256 and checksums below</p>
+        </article>
+      </div>
+
+      <div class="sha reveal">
+        <div class="sha-text">
+          <span class="sha-label">SHA-256 · BetterFlix-Setup-1.1.0.exe</span>
+          <code id="shaValue">75bab8a7b9792c2c89c8a245cbb5a948c992a21c013467af392f1df1dd79d2cc</code>
+        </div>
+        <button class="btn btn-quiet btn-sm" id="copySha" type="button">Copy</button>
+      </div>
+
+      <p class="note reveal">BetterFlix is an independent build and is not code-signed yet, so Windows SmartScreen may ask you to confirm the first launch. Choose <b>More info → Run anyway</b>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap faq-wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">04 — Questions</span>
+        <h2>Good to know.</h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>Is BetterFlix free?</summary>
+          <p>Yes. There is no purchase, no subscription and no ads in the app. You only need an account if you want your watch history synced between devices — a local profile works without one.</p>
+        </details>
+        <details>
+          <summary>“All users” or “just me” — which should I pick?</summary>
+          <p><b>Just me</b> installs into your own user folder, needs no administrator password, and lets future updates replace files silently. Pick it unless several Windows accounts share the PC. <b>All users</b> installs into <code>Program Files</code>, shows up for every account, and asks for admin rights once — and again for each update.</p>
+        </details>
+        <details>
+          <summary>Where is my data stored?</summary>
+          <p>Everything lives in <code>%APPDATA%\BetterFlix\BetterFlix</code>: <code>watch_history.json</code> and <code>watch_state.txt</code> for the local profile, <code>users\&lt;id&gt;\</code> for each signed-in account, plus <code>posters\</code> and <code>net-cache\</code> artwork caches you can safely delete.</p>
+        </details>
+        <details>
+          <summary>Does it work on Windows 10?</summary>
+          <p>Yes — Windows 10 or 11, 64-bit. The build bundles the Qt 6 runtime, so there is nothing else to install. Allow around 120 MB of disk space, plus room for the poster cache.</p>
+        </details>
+        <details>
+          <summary>Why does Windows show a SmartScreen warning?</summary>
+          <p>The executable is not signed with a commercial code-signing certificate yet, so SmartScreen treats a fresh download cautiously. Confirm with <b>More info → Run anyway</b>. The SHA-256 above lets you verify the file you received.</p>
+        </details>
+        <details>
+          <summary>How do I uninstall it?</summary>
+          <p>Settings → Apps → Installed apps → BetterFlix → Uninstall, or run the uninstaller in the install folder. Your watch history in AppData is intentionally left in place so it survives a reinstall; delete that folder if you want a clean slate.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing wrap reveal">
+    <img src="assets/icon.png" alt="" width="56" height="56">
+    <h2>Ready when you are.</h2>
+    <p>22.4 MB, one UAC prompt at most, zero accounts required.</p>
+    <a class="btn btn-primary" href="https://github.com/cflixdev-projects/betterflix-site/releases/download/v1.1.0-win/BetterFlix-Setup-1.1.0.exe">Download BetterFlix 1.1.0</a>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <img src="assets/icon.png" alt="" width="26" height="26">
+      <div>
+        <strong>BetterFlix</strong>
+        <span>Cinema-dark, keyboard-first. For Windows.</span>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#features">Features</a>
+      <a href="#download">Download</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/cflixdev-projects/betterflix-site/releases">Releases</a>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span id="year">2026</span> CflixDev. All rights reserved.</span>
+    <span>Built with Qt 6 · MinGW · 64-bit</span>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
