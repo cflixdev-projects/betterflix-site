@@ -70,64 +70,93 @@ if (
   tiltWrap.addEventListener("pointerleave", reset);
 }
 
-// Scroll parallax — as the page scrolls past the hero, the catalogue inside the
-// screenshot glides upward (Now Watching → Im Trend → Adult Animation) and the
-// card tips a few degrees, like looking into the app at an angle. Kept gentle
-// and rounded to 2 decimals so it repaints cheaply on every frame.
-let parallaxMax = 0;
-let parallaxQueued = false;
+// Pinned scroll-through -----------------------------------------------------
+// While the page scrolls, the screenshot frame stays put and the capture
+// inside it glides to its last row; only then does the page move on. The same
+// routine drives the Windows hero and the Android phones. Each region gets
+// exactly the height it needs, so the image ends where the pin ends.
+const pins = [];
+let pinsQueued = false;
+const clamp01 = (value) => Math.min(1, Math.max(0, value));
 
-const measureParallax = () => {
-  if (!shotScroll) return;
-  const img = shotScroll.querySelector("img");
-  if (!img) return;
-  // Only the vertical overflow of the tall image can glide inside the frame.
-  parallaxMax = Math.max(0, img.offsetHeight - shotScroll.clientHeight);
+const setupPin = (region, sticky, viewport, target) => {
+  if (!region || !sticky || !viewport || !target) return;
+  pins.push({ region, sticky, viewport, target, travel: 0, stickyTop: 0 });
 };
 
-const applyParallax = () => {
-  parallaxQueued = false;
-  if (!tiltCard || !tiltWrap || reducedMotion.matches) return;
-  const rect = tiltWrap.getBoundingClientRect();
-  const absoluteTop = rect.top + window.scrollY;
-  const vh = window.innerHeight || 800;
-  // Progress starts once the hero settles near the top of the viewport and
-  // completes roughly one viewport later, so the effect plays while it is seen.
-  const start = Math.max(0, absoluteTop - vh * 0.55);
-  const end = start + vh * 0.9;
-  const p = Math.min(1, Math.max(0, (window.scrollY - start) / (end - start)));
+setupPin(
+  document.getElementById("mockRegion"),
+  document.getElementById("mockWrap"),
+  shotScroll,
+  shotScroll?.querySelector("img")
+);
+document.querySelectorAll("[data-pin]").forEach((region) => {
+  setupPin(
+    region,
+    region.querySelector(".phone"),
+    region.querySelector(".phone-screen"),
+    region.querySelector(".phone-scroll")
+  );
+});
 
-  if (parallaxMax > 0) {
-    shotScroll.style.setProperty("--sy", (-p * parallaxMax).toFixed(2) + "px");
+let measuredWidth = 0;
+const measurePins = () => {
+  measuredWidth = window.innerWidth;
+  for (const pin of pins) {
+    // Only the overflow of the tall capture can glide inside the frame.
+    pin.travel = Math.max(0, pin.target.offsetHeight - pin.viewport.offsetHeight);
+    pin.stickyTop = parseFloat(getComputedStyle(pin.sticky).top) || 0;
+    pin.region.style.height = pin.travel > 0
+      ? `${pin.sticky.offsetHeight + pin.travel}px`
+      : "";
   }
-  // A subtle tip: rotate X up to 3.2deg and drift the whole card up to 10px.
-  tiltCard.style.setProperty("--srx", (p * 3.2).toFixed(2) + "deg");
-  tiltCard.style.setProperty("--scy", (-p * 10).toFixed(2) + "px");
 };
 
-const queueParallax = () => {
-  if (parallaxQueued) return;
-  parallaxQueued = true;
-  requestAnimationFrame(applyParallax);
+const applyPins = () => {
+  pinsQueued = false;
+  if (reducedMotion.matches) return;
+  // Self-heal: a rotation or an iframe resize can change the layout without
+  // delivering a resize event before the next frame.
+  if (window.innerWidth !== measuredWidth) measurePins();
+  const y = window.scrollY;
+  for (const pin of pins) {
+    if (!pin.travel) continue;
+    // 0 when the region reaches the sticky offset, 1 when it lets go.
+    const top = pin.region.getBoundingClientRect().top + y;
+    const p = clamp01((y - (top - pin.stickyTop)) / pin.travel);
+    pin.target.style.setProperty("--sy", (-p * pin.travel).toFixed(2) + "px");
+  }
 };
 
-if (tiltCard && tiltWrap && shotScroll && !reducedMotion.matches) {
-  measureParallax();
-  applyParallax();
-  window.addEventListener("scroll", queueParallax, { passive: true });
+const queuePins = () => {
+  if (pinsQueued) return;
+  pinsQueued = true;
+  requestAnimationFrame(applyPins);
+};
+
+if (pins.length && !reducedMotion.matches) {
+  measurePins();
+  applyPins();
+  window.addEventListener("scroll", queuePins, { passive: true });
   window.addEventListener("resize", () => {
-    measureParallax();
-    queueParallax();
+    measurePins();
+    queuePins();
   });
-  shotScroll.querySelector("img")?.addEventListener("load", () => {
-    measureParallax();
-    queueParallax();
+  window.addEventListener("load", () => {
+    measurePins();
+    queuePins();
   });
+  document.fonts?.ready.then(() => {
+    measurePins();
+    queuePins();
+  });
+  // A breakpoint change resizes the sticky frame itself; re-measure then too.
   if ("ResizeObserver" in window) {
-    new ResizeObserver(() => {
-      measureParallax();
-      queueParallax();
-    }).observe(shotScroll);
+    const ro = new ResizeObserver(() => {
+      measurePins();
+      queuePins();
+    });
+    for (const pin of pins) ro.observe(pin.sticky);
   }
 }
 

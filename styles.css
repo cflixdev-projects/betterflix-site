@@ -321,11 +321,15 @@ p { margin: 0; }
 
 /* --- hero screenshot (real app) -------------------------------- */
 
+.mock-region {
+  position: relative;
+  min-width: 0;
+}
 .mock-wrap {
   position: relative;
-  justify-self: end;
   width: 100%;
   max-width: 620px;
+  margin-left: auto;
   padding: 12px 0 0 12px;
   perspective: 1400px;
 }
@@ -338,12 +342,11 @@ p { margin: 0; }
 }
 
 /* The real Windows screenshot. `--rx` / `--ry` are set from main.js on
-   pointer move (tilt), `--srx` / `--sy` on scroll (the catalogue glides). */
+   pointer move (tilt), `--sy` while the pinned hero glides through the app. */
 .shot-frame {
   position: relative;
   z-index: 1;
   margin: 0;
-  aspect-ratio: 16 / 9;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 16px;
   background: #0b0b12;
@@ -358,18 +361,14 @@ p { margin: 0; }
   will-change: transform;
 }
 .shot-scroll {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
+  position: static;
+  overflow: visible;
 }
 .shot-scroll img {
-  width: 112%;
-  max-width: none;
+  width: 100%;
+  max-width: 100%;
   height: auto;
-  margin-left: -6%;
   display: block;
-  transform: translate3d(0, var(--sy, 0px), 0);
-  will-change: transform;
 }
 .shot-frame::after {
   content: "";
@@ -379,32 +378,35 @@ p { margin: 0; }
   border-radius: inherit;
   background: linear-gradient(200deg, rgba(255, 255, 255, 0.1), transparent 30%);
 }
-.shot-badge {
-  position: absolute;
-  z-index: 2;
-  left: 15px;
-  bottom: 15px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 12px;
-  border-radius: 999px;
-  font-size: 0.67rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  color: var(--text);
-  background: rgba(10, 10, 18, 0.74);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.9);
+
+/* Pinned hero: while the visitor scrolls, the app screenshot stays put and the
+   catalogue inside it glides to the last row; only then does the page move on.
+   main.js measures the image and gives the region exactly the needed height. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .mock-wrap {
+    position: sticky;
+    top: 92px;
+  }
+  .js .shot-frame { aspect-ratio: 16 / 9; }
+  .js .shot-scroll {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .js .shot-scroll img {
+    transform: translate3d(0, var(--sy, 0px), 0);
+    will-change: transform;
+  }
 }
-.shot-badge .live {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 3px rgba(138, 138, 255, 0.14);
+@media (max-width: 1040px) and (prefers-reduced-motion: no-preference) {
+  .js .mock-wrap { top: 76px; }
+}
+@media (min-width: 1041px) and (prefers-reduced-motion: no-preference) {
+  .js .hero-grid { align-items: start; }
+  .js .hero-copy {
+    position: sticky;
+    top: 120px;
+  }
 }
 .mock-wrap:hover .shot-frame {
   box-shadow: 0 30px 70px -36px rgba(0, 0, 0, 0.92);
@@ -750,6 +752,15 @@ kbd {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--line);
 }
+.badge-android {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #8ff0b4;
+  background: rgba(61, 220, 132, 0.11);
+  border: 1px solid rgba(61, 220, 132, 0.2);
+}
+.android-mark { width: 13px; height: 13px; flex: none; }
 .dl-size { font-size: 0.74rem; color: var(--muted-2); }
 .dl-card h3 { font-size: 1.42rem; margin-bottom: 8px; }
 .dl-desc { font-size: 0.9rem; color: var(--muted); }
@@ -801,6 +812,22 @@ kbd {
     radial-gradient(100% 80% at 100% 0%, rgba(120, 110, 255, 0.09), transparent 56%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.028), rgba(255, 255, 255, 0.006));
 }
+
+/* One-account-two-devices line under the download cards. */
+.sync-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 660px;
+  margin: 20px auto 0;
+  padding: 0 4px;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.sync-note svg { width: 18px; height: 18px; flex: none; color: var(--accent-2); }
+.sync-note b { color: var(--text); font-weight: 600; }
 
 /* Small, clearly-secondary portable option. */
 .portable {
@@ -910,25 +937,25 @@ kbd {
 
 .closing {
   margin-bottom: 96px;
-  padding: 62px 32px;
+  padding: 54px 32px;
   text-align: center;
-  border: 1px solid rgba(138, 138, 255, 0.2);
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(90% 130% at 50% 0%, rgba(138, 138, 255, 0.16), transparent 60%),
-    linear-gradient(180deg, #101019, #0a0a11);
+    radial-gradient(80% 120% at 50% 0%, rgba(138, 138, 255, 0.06), transparent 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.007));
   display: grid;
   justify-items: center;
 }
 .closing img {
-  width: 56px;
-  height: 56px;
-  border-radius: 15px;
-  margin-bottom: 22px;
-  box-shadow: 0 0 0 1px rgba(138, 138, 255, 0.3), 0 16px 40px -16px rgba(138, 138, 255, 0.65);
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 26px -16px rgba(0, 0, 0, 0.9);
 }
-.closing h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
-.closing p { margin: 12px 0 26px; color: var(--muted); font-size: 0.94rem; }
+.closing h2 { font-size: clamp(1.55rem, 2.6vw, 2.05rem); }
+.closing p { margin: 10px 0 24px; max-width: 44rem; color: var(--muted); font-size: 0.9rem; }
 
 /* --- footer ----------------------------------------------------- */
 
@@ -992,7 +1019,8 @@ kbd {
 @media (max-width: 1040px) {
   .features { grid-template-columns: repeat(2, 1fr); }
   .hero-grid { grid-template-columns: 1fr; }
-  .mock-wrap { justify-self: center; max-width: 620px; margin-top: 26px; }
+  .mock-region { margin-top: 26px; }
+  .mock-wrap { max-width: 620px; margin-inline: auto; }
   .hero { padding-top: 56px; }
   .hero h1 { font-size: clamp(2.45rem, 6vw, 3.5rem); }
   .stats { grid-template-columns: repeat(2, 1fr); }
@@ -1047,6 +1075,7 @@ kbd {
 
 @media (max-width: 520px) {
   .cta-row .btn { flex: 1 1 100%; }
+  .phones { grid-template-columns: 1fr; max-width: 262px; gap: 22px; }
   .poster { width: 128px; height: 184px; }
   .phones { gap: 12px; }
   .phone { border-radius: 24px; padding: 7px; }
