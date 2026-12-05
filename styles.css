@@ -152,13 +152,6 @@ p { margin: 0; }
   text-transform: uppercase;
   color: var(--accent-2);
 }
-.eyebrow .live {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(138, 138, 255, 0.14);
-}
 
 /* --- buttons ---------------------------------------------------- */
 
@@ -387,7 +380,7 @@ p { margin: 0; }
     position: sticky;
     top: 92px;
   }
-  .js .shot-frame { aspect-ratio: 16 / 9; }
+  .js .shot-frame { aspect-ratio: 4 / 3; }
   .js .shot-scroll {
     position: absolute;
     inset: 0;
