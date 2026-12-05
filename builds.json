@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T06:39:57Z",
+  "updated": "2026-12-05T06:45:07Z",
   "note": "Known BetterFlix builds. status: active = normal, deprecated = works but nudges to update, blocked = app shows the message and exits. Builds not listed here are treated as active.",
   "builds": [
     {
@@ -21,8 +21,8 @@
       "file": "downloads/BetterFlix-Setup-1.1.0.exe",
       "sha256": "E2ACBAE7BA89BD517848A0228DD0345D031151AD6CB796A7AE5DE3122290898A",
       "released": "2026-12-05",
-      "status": "active",
-      "message": ""
+      "status": "blocked",
+      "message": "Gate test: this build is discontinued."
     }
   ]
 }
