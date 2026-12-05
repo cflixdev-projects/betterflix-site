@@ -109,10 +109,19 @@
 
 .android-content {
   width: 100%;
-  max-width: 430px;
+  max-width: 460px;
   margin: 0 auto;
   padding: 4px 16px 210px;
 }
+.android-content .row-title { margin: 18px 0 10px; font-size: 21px; }
+.win-content .row-title { font-size: 16px; font-weight: 600; }
+.android-content .poster-card img { border-radius: 22px; border: 1px solid rgba(255, 255, 255, 0.15); background: #18181b; }
+.android-content .poster-card .card-title { padding-top: 10px; font-size: 14px; font-weight: 700; color: #fafafa; }
+.android-content .poster-card .card-rating { font-size: 12px; color: #b4b4bc; }
+.android-logo { font-size: 18px; }
+.android-mode, .android-icon { height: 38px; border-radius: 19px; font-size: 12px; }
+.android-search { height: 46px; border-radius: 19px; font-size: 14px; }
+.trend-card { border-radius: 22px; }
 
 .trend-card { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; }
 .trend-card img { display: block; width: 100%; height: clamp(140px, 30vw, 220px); object-fit: cover; }
@@ -194,19 +203,19 @@
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
-.win-logo { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; }
-.win-logo img { border-radius: 6px; }
+.win-logo { display: flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 900; letter-spacing: 2px; }
+.win-logo img { width: 24px; height: 24px; border-radius: 6px; }
 .win-search {
   flex: 1;
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 12px;
+  padding: 11px 15px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: #111119;
   color: var(--muted-2);
-  font-size: 12px;
+  font-size: 14px;
 }
 .win-icon { border: 0; background: none; color: var(--muted); font-size: 15px; cursor: pointer; }
 
@@ -244,6 +253,9 @@
   cursor: pointer;
 }
 .now-buttons .now-play { border-color: transparent; background: var(--accent); color: #0b0b12; }
+
+.win-content .poster-card img { border-radius: 12px; }
+.win-content .poster-card .card-title { font-size: 12px; }
 
 @media (min-width: 1200px) {
   .win-content { max-width: 1160px; }
