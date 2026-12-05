@@ -1,6 +1,21 @@
 {
-  "updated": "2026-12-05T06:57:52Z",
+  "updated": "2026-12-05T07:00:40Z",
   "note": "Known BetterFlix builds. status: active = normal, deprecated = works but nudges to update, blocked = app shows the message and exits. Builds not listed here are treated as active.",
+  "announcement": {
+    "id": "ann-20261205070040",
+    "enabled": true,
+    "title": "BetterFlix Nachricht",
+    "message": "Das ist eine Test-Nachricht. Sie erscheint beim Oeffnen der App.",
+    "platforms": [],
+    "buttons": [
+      {
+        "label": "Zur Website",
+        "url": "https://cflixdev-projects.github.io/betterflix-site/"
+      }
+    ],
+    "once": true,
+    "dismissible": true
+  },
   "builds": [
     {
       "id": "android-1.0.5",
