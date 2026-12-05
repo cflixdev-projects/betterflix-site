@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T06:55:51Z",
+  "updated": "2026-12-05T06:57:52Z",
   "note": "Known BetterFlix builds. status: active = normal, deprecated = works but nudges to update, blocked = app shows the message and exits. Builds not listed here are treated as active.",
   "builds": [
     {
@@ -10,8 +10,8 @@
       "file": "downloads/betterflix-1.0.5.apk",
       "sha256": "C877A89284502B72BD1FF98F39F12DCFB08D6CB935E625863F1A21C7ABA8A9DF",
       "released": "2026-12-05",
-      "status": "blocked",
-      "message": "Known issue on Android 14 - please update."
+      "status": "active",
+      "message": ""
     },
     {
       "id": "win-1.1.0",
