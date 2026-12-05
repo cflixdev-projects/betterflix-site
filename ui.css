@@ -1,0 +1,320 @@
+/* UI showcase - a 1:1-feeling mock of the Windows and Android interfaces.
+   Only the device switch, poster pick and episode buttons are wired up. */
+
+.ui-page { background: #07070c; }
+
+.ui-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(7, 7, 12, 0.9);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.device-switch {
+  display: flex;
+  gap: 4px;
+  margin-inline: auto;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #0e0e17;
+}
+.device-switch button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.device-switch button.is-active { background: var(--accent); color: #0b0b12; }
+.ui-back { color: var(--muted); font-size: 12px; }
+.ui-back:hover { color: var(--text); }
+
+.ui-stage {
+  padding: 26px 20px 64px;
+  display: grid;
+  gap: 20px;
+  justify-items: center;
+}
+.ui-note { margin: 0; color: var(--muted-2); font-size: 12px; text-align: center; }
+
+.device { display: grid; justify-items: center; gap: 10px; }
+.device[hidden] { display: none; }
+.device-caption {
+  margin: 0;
+  color: var(--muted-2);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------- Android ------------------------------- */
+.phone-demo {
+  width: min(340px, 86vw);
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 38px;
+  background: linear-gradient(180deg, #1a1a26, #0b0b12);
+  box-shadow: 0 30px 70px -40px #000, inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+.statusbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 16px 5px;
+  font-size: 10px;
+  color: #cfcfe0;
+}
+.android-app {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 30px;
+  background: #07070c;
+}
+.android-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px 6px; }
+.android-logo { margin-right: auto; font-size: 14px; font-weight: 800; letter-spacing: 0.14em; color: #fff; }
+.android-mode,
+.android-icon {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #f2f2f7;
+  font: inherit;
+  font-size: 11px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+.android-icon { border: 0; background: none; color: var(--muted); font-size: 16px; }
+
+.android-scroll {
+  height: 500px;
+  overflow-y: auto;
+  padding: 4px 14px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: #26263a transparent;
+}
+.android-scroll::-webkit-scrollbar,
+.exe-scroll::-webkit-scrollbar { width: 6px; }
+.android-scroll::-webkit-scrollbar-thumb,
+.exe-scroll::-webkit-scrollbar-thumb { background: #26263a; border-radius: 99px; }
+
+.row-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 14px 0 8px;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+}
+.row-more { border: 0; background: none; color: var(--accent); font: inherit; font-size: 10px; cursor: pointer; }
+
+.trend-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.trend-card img { display: block; width: 100%; height: 150px; object-fit: cover; }
+.trend-meta {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 12px;
+  font-size: 12px;
+  background: linear-gradient(0deg, rgba(7, 7, 12, 0.95), transparent);
+}
+
+.card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.poster-card {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.poster-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.poster-card .card-title {
+  display: block;
+  margin-top: 4px;
+  overflow: hidden;
+  font-size: 10px;
+  color: #d7d7e6;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.poster-card .card-rating { font-size: 9px; color: var(--muted-2); }
+.poster-card.is-picked img {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(138, 138, 255, 0.3);
+}
+
+.android-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #111119;
+  color: var(--muted);
+  font-size: 12px;
+}
+.android-nav {
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0 12px;
+  border-top: 1px solid var(--line);
+  background: #07070c;
+  color: #6e6e88;
+  font-size: 16px;
+}
+.android-nav .is-current { color: var(--accent); }
+
+.android-now {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+  background: #0c0c14;
+}
+.android-now img {
+  width: 30px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.android-now-text { display: grid; min-width: 0; margin-right: auto; }
+.android-now-text strong {
+  overflow: hidden;
+  font-size: 11px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.android-now-text span { color: var(--muted-2); font-size: 9px; }
+.android-now button {
+  padding: 2px 4px;
+  border: 0;
+  background: none;
+  color: #f2f2f7;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* ------------------------------- Windows ------------------------------- */
+.exe-window {
+  width: min(820px, 94vw);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: #0b0b12;
+  box-shadow: 0 30px 80px -40px #000;
+}
+.exe-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  background: #101019;
+  color: var(--muted);
+  font-size: 11px;
+}
+.exe-controls { letter-spacing: 6px; }
+.exe-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.exe-logo { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; }
+.exe-logo img { border-radius: 6px; }
+.exe-search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #111119;
+  color: var(--muted-2);
+  font-size: 12px;
+}
+.exe-actions button {
+  margin-left: 8px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 15px;
+  cursor: pointer;
+}
+.exe-scroll {
+  height: 480px;
+  overflow-y: auto;
+  padding: 16px;
+  scrollbar-width: thin;
+  scrollbar-color: #26263a transparent;
+}
+
+.now-card {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background:
+    linear-gradient(120deg, rgba(138, 138, 255, 0.08), transparent 60%),
+    #0f0f18;
+}
+.now-poster { width: 92px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 9px; }
+.now-info { display: grid; align-content: center; gap: 4px; }
+.now-label { color: var(--accent-2); font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; }
+.now-title { margin: 0; font-size: 20px; letter-spacing: -0.02em; }
+.now-sub { margin: 0; color: var(--muted); font-size: 12px; }
+.now-buttons { display: flex; gap: 6px; margin-top: 8px; }
+.now-buttons button {
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #1c1c2b;
+  color: #f2f2f7;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.now-buttons .now-play { border-color: transparent; background: var(--accent); color: #0b0b12; }
+
+@media (max-width: 640px) {
+  .ui-nav { gap: 10px; padding: 12px 14px; flex-wrap: wrap; }
+  .ui-back { display: none; }
+  .device-switch { margin-inline: 0 0; margin-left: auto; }
+  .ui-stage { padding: 18px 12px 48px; }
+  .android-scroll { height: 420px; }
+  .exe-scroll { height: 380px; padding: 12px; }
+  .now-card { gap: 12px; padding: 12px; }
+  .now-poster { width: 72px; }
+  .now-title { font-size: 17px; }
+}

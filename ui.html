@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BetterFlix UI demo — Windows &amp; Android</title>
+<meta name="description" content="Interactive preview of the BetterFlix interface on Windows and Android: switch devices, pick posters, flip episodes.">
+<meta name="theme-color" content="#07070c">
+<link rel="icon" href="assets/favicon.ico?v=1.2.0" sizes="any">
+<link rel="icon" type="image/png" href="assets/icon.png?v=1.2.0">
+<link rel="stylesheet" href="styles.css?v=1.3.3">
+<link rel="stylesheet" href="ui.css?v=1">
+</head>
+<body class="ui-page">
+
+<header class="ui-nav">
+  <a class="brand" href="index.html">
+    <img src="assets/icon.png?v=1.2.0" alt="" width="30" height="30">
+    <span>BetterFlix</span>
+  </a>
+  <div class="device-switch" role="tablist" aria-label="Device">
+    <button type="button" class="is-active" data-device="android" role="tab" aria-selected="true">Android APK</button>
+    <button type="button" data-device="windows" role="tab" aria-selected="false">Windows EXE</button>
+  </div>
+  <a class="ui-back" href="index.html">Back to site</a>
+</header>
+
+<main class="ui-stage">
+  <p class="ui-note">Interactive preview of the real interface. Posters and episodes respond; the rest is a mock-up.</p>
+
+  <!-- ============================ ANDROID ============================ -->
+  <section class="device android-device is-active" data-view="android" aria-label="Android UI preview">
+    <div class="phone-demo">
+      <div class="statusbar"><span>08:02</span><span class="status-icons">▴ ▴ ▾ ▮</span></div>
+      <div class="android-app">
+        <div class="android-head">
+          <span class="android-logo">APPFLIX</span>
+          <button type="button" class="android-mode" id="androidMode">Shows</button>
+          <button type="button" class="android-icon" aria-label="Account">◉</button>
+        </div>
+
+        <div class="android-scroll" id="androidScroll">
+          <h3 class="row-title">Trending Today</h3>
+          <article class="trend-card">
+            <img src="assets/posters/p02.jpg" alt="" width="720" height="1040">
+            <div class="trend-meta"><strong>Blade Runner 2099</strong><span>★ 6,2</span></div>
+          </article>
+
+          <h3 class="row-title">Continue Watching <button type="button" class="row-more">Alle ansehen</button></h3>
+          <div class="card-grid" data-row="continue"></div>
+
+          <div class="android-search"><span>⌕</span><span>Serien suchen…</span></div>
+
+          <h3 class="row-title">Cartoons / Adult Animation</h3>
+          <div class="card-grid" data-row="cartoons"></div>
+
+          <h3 class="row-title">Disney / Pixar</h3>
+          <div class="card-grid" data-row="disney"></div>
+
+          <h3 class="row-title">Currently On Air</h3>
+          <div class="card-grid" data-row="onair"></div>
+
+          <h3 class="row-title">K-Dramas</h3>
+          <div class="card-grid" data-row="kdrama"></div>
+        </div>
+
+        <div class="android-now">
+          <img id="androidNowPoster" src="assets/posters/p01.jpg" alt="" width="720" height="1040">
+          <div class="android-now-text">
+            <strong id="androidNowTitle">Zero</strong>
+            <span id="androidNowSub">S1E1 · 4 Blocks</span>
+          </div>
+          <button type="button" data-ep="prev" aria-label="Previous episode">‹</button>
+          <button type="button" data-ep="play" aria-label="Play">▶</button>
+          <button type="button" data-ep="next" aria-label="Next episode">›</button>
+        </div>
+
+        <nav class="android-nav" aria-label="Android navigation">
+          <span>◉</span><span class="is-current">⌂</span><span>‹</span>
+        </nav>
+      </div>
+    </div>
+    <p class="device-caption">Android app · scroll inside the phone · tap a poster</p>
+  </section>
+
+  <!-- ============================ WINDOWS ============================ -->
+  <section class="device windows-device" data-view="windows" aria-label="Windows UI preview" hidden>
+    <div class="exe-window">
+      <div class="exe-titlebar">
+        <span class="exe-appname">BetterFlix</span>
+        <span class="exe-controls">─ ▢ ✕</span>
+      </div>
+      <div class="exe-head">
+        <span class="exe-logo"><img src="assets/icon.png?v=1.2.0" alt="" width="22" height="22"> BetterFlix</span>
+        <div class="exe-search"><span>⌕</span> Serien suchen…</div>
+        <div class="exe-actions">
+          <button type="button" aria-label="Settings">⚙</button>
+          <button type="button" aria-label="Account">◉</button>
+        </div>
+      </div>
+
+      <div class="exe-scroll" id="exeScroll">
+        <section class="now-card">
+          <img class="now-poster" id="nowPoster" src="assets/posters/p01.jpg" alt="" width="720" height="1040">
+          <div class="now-info">
+            <span class="now-label">Now Watching</span>
+            <h2 class="now-title" id="nowTitle">Zero</h2>
+            <p class="now-sub" id="nowSub">S1E1 · 4 Blocks</p>
+            <div class="now-buttons">
+              <button type="button" data-ep="prev" aria-label="Previous episode">‹</button>
+              <button type="button" class="now-play" data-ep="play">▶</button>
+              <button type="button" data-ep="next" aria-label="Next episode">›</button>
+              <button type="button" data-ep="season">+ Staffel</button>
+            </div>
+          </div>
+        </section>
+
+        <h3 class="row-title">Im Trend</h3>
+        <div class="card-grid" data-row="trend"></div>
+
+        <h3 class="row-title">Adult Animation</h3>
+        <div class="card-grid" data-row="adult"></div>
+
+        <h3 class="row-title">Zuletzt gesehen</h3>
+        <div class="card-grid" data-row="history"></div>
+      </div>
+    </div>
+    <p class="device-caption">Windows app · scroll inside the window · tap a poster</p>
+  </section>
+</main>
+
+<script src="ui.js?v=1"></script>
+</body>
+</html>
