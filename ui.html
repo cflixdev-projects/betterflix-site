@@ -9,12 +9,13 @@
 <link rel="icon" href="assets/favicon.ico?v=1.2.0" sizes="any">
 <link rel="icon" type="image/png" href="assets/icon.png?v=1.2.0">
 <link rel="stylesheet" href="styles.css?v=1.3.3">
-<link rel="stylesheet" href="ui.css?v=2">
+<link rel="stylesheet" href="ui.css?v=3">
 </head>
 <body class="ui-page">
 
 <!-- ============================ ANDROID ============================ -->
 <section class="app-view android-app is-active" data-view="android" aria-label="Android app demo">
+  <div class="app-backdrop android-backdrop" aria-hidden="true"></div>
   <header class="android-head">
     <span class="android-logo">APPFLIX</span>
     <button type="button" class="android-mode" id="androidMode">Shows</button>
@@ -65,6 +66,7 @@
 
 <!-- ============================ WINDOWS ============================ -->
 <section class="app-view win-app" data-view="windows" aria-label="Windows app demo" hidden>
+  <div class="app-backdrop win-backdrop" aria-hidden="true"></div>
   <header class="win-head">
     <span class="win-logo"><img src="assets/icon.png?v=1.2.0" alt="" width="22" height="22"> BetterFlix</span>
     <div class="win-search"><span>⌕</span> Serien suchen…</div>
@@ -100,6 +102,6 @@
   </main>
 </section>
 
-<script src="ui.js?v=2"></script>
+<script src="ui.js?v=3"></script>
 </body>
 </html>

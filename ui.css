@@ -3,8 +3,24 @@
    episode buttons are wired up; everything else is a mock-up. */
 
 .ui-page { background: #07070c; }
-.app-view { min-height: 100vh; }
+.app-view { min-height: 100vh; position: relative; }
 .app-view[hidden] { display: none; }
+
+/* Blurred app artwork behind the content, like the real backdrop. */
+.app-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-position: center;
+  background-size: cover;
+  filter: blur(64px) saturate(1.15);
+  opacity: 0.32;
+  transform: scale(1.15);
+}
+.android-backdrop { background-image: url(assets/posters/p02.jpg); }
+.win-backdrop { background-image: url(assets/posters/p09.jpg); }
+.android-head, .android-content, .win-head, .win-content { position: relative; z-index: 1; }
 
 .row-title {
   display: flex;
@@ -32,8 +48,9 @@
   object-fit: cover;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 10px;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.18s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
+.poster-card:hover img { transform: scale(1.03); border-color: rgba(255, 255, 255, 0.2); }
 .poster-card .card-title {
   display: block;
   margin-top: 4px;
@@ -92,7 +109,7 @@
 
 .android-content {
   width: 100%;
-  max-width: 640px;
+  max-width: 430px;
   margin: 0 auto;
   padding: 4px 16px 210px;
 }
@@ -108,6 +125,9 @@
   font-size: 13px;
   background: linear-gradient(0deg, rgba(7, 7, 12, 0.95), transparent);
 }
+
+.trend-card img, .trend-meta { transition: opacity 0.22s ease; }
+.trend-card.is-switching img, .trend-card.is-switching .trend-meta { opacity: 0; }
 
 .android-search {
   display: flex;
@@ -191,10 +211,11 @@
 .win-icon { border: 0; background: none; color: var(--muted); font-size: 15px; cursor: pointer; }
 
 .win-content {
-  max-width: 900px;
+  max-width: 1100px;
   margin: 0 auto;
   padding: 20px clamp(14px, 3vw, 28px) 70px;
 }
+.win-content .card-grid { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
 
 .now-card {
   display: flex;
@@ -225,8 +246,7 @@
 .now-buttons .now-play { border-color: transparent; background: var(--accent); color: #0b0b12; }
 
 @media (min-width: 1200px) {
-  .win-content { max-width: 1040px; }
-  .android-content { max-width: 760px; }
+  .win-content { max-width: 1160px; }
 }
 
 @media (max-width: 640px) {

@@ -102,4 +102,29 @@ document.getElementById("androidMode").addEventListener("click", (event) => {
     event.currentTarget.textContent === "Shows" ? "Movies" : "Shows";
 });
 
+// Auto-cycling trending card, like the real carousel.
+const TRENDS = [
+  { img: "assets/posters/p02.jpg", title: "Blade Runner 2099", rating: "6,2" },
+  { img: "assets/posters/p05.jpg", title: "A Quiet Place", rating: "7,1" },
+  { img: "assets/posters/p08.jpg", title: "Dragon Ball Super", rating: "9,6" },
+];
+let trendIndex = 0;
+const trendCard = document.querySelector(".trend-card");
+if (trendCard) {
+  const trendImg = trendCard.querySelector("img");
+  const trendTitle = trendCard.querySelector(".trend-meta strong");
+  const trendRating = trendCard.querySelector(".trend-meta span");
+  setInterval(() => {
+    trendIndex = (trendIndex + 1) % TRENDS.length;
+    const trend = TRENDS[trendIndex];
+    trendCard.classList.add("is-switching");
+    setTimeout(() => {
+      trendImg.src = trend.img;
+      trendTitle.textContent = trend.title;
+      trendRating.textContent = "★ " + trend.rating;
+      trendCard.classList.remove("is-switching");
+    }, 220);
+  }, 5000);
+}
+
 renderNow();
