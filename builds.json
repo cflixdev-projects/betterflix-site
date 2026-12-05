@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-05T07:00:40Z",
+  "updated": "2026-12-05T07:02:33Z",
   "note": "Known BetterFlix builds. status: active = normal, deprecated = works but nudges to update, blocked = app shows the message and exits. Builds not listed here are treated as active.",
   "announcement": {
     "id": "ann-20261205070040",
-    "enabled": true,
+    "enabled": false,
     "title": "BetterFlix Nachricht",
     "message": "Das ist eine Test-Nachricht. Sie erscheint beim Oeffnen der App.",
     "platforms": [],
