@@ -99,7 +99,7 @@ for (const button of document.querySelectorAll("[data-device]")) {
 
 document.getElementById("androidMode").addEventListener("click", (event) => {
   event.currentTarget.textContent =
-    event.currentTarget.textContent === "Shows" ? "Movies" : "Shows";
+    event.currentTarget.textContent === "Serien" ? "Filme" : "Serien";
 });
 
 // Auto-cycling trending card, like the real carousel.
