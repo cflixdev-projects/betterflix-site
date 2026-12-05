@@ -1,0 +1,6 @@
+{
+  "version": "1.1.0",
+  "download_url": "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.0.exe",
+  "sha256": "E2ACBAE7BA89BD517848A0228DD0345D031151AD6CB796A7AE5DE3122290898A",
+  "changelog": "Settings now has a maintenance panel: clear the poster cache, open the website, or uninstall the app. Poster artwork is capped at 2 GB with automatic least-recently-used cleanup. The updater can now download and install new versions by itself."
+}

@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BetterFlix — a cinema-dark catalogue for Windows</title>
-<meta name="description" content="BetterFlix is a keyboard-first desktop catalogue for movies and series. Razor-sharp posters, instant search, watch history that follows you. Free for Windows 10 and 11.">
+<title>BetterFlix — a cinema-dark catalogue for Windows & Android</title>
+<meta name="description" content="BetterFlix is a keyboard-first catalogue for movies and series, for Windows and Android. Razor-sharp posters, instant search, and watch history that follows you. Free, no ads.">
 <meta name="theme-color" content="#07070c">
-<link rel="icon" href="assets/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" href="assets/icon.png">
-<link rel="apple-touch-icon" href="assets/icon.png">
-<link rel="stylesheet" href="styles.css?v=1.1.0">
+<link rel="icon" href="assets/favicon.ico?v=1.2.0" sizes="any">
+<link rel="icon" type="image/png" href="assets/icon.png?v=1.2.0">
+<link rel="apple-touch-icon" href="assets/icon.png?v=1.2.0">
+<link rel="stylesheet" href="styles.css?v=1.2.0">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BetterFlix">
-<meta property="og:title" content="BetterFlix — a cinema-dark catalogue for Windows">
-<meta property="og:description" content="Keyboard-first browsing, razor-sharp posters and a watch history that follows you. Free for Windows 10 and 11.">
+<meta property="og:title" content="BetterFlix — a cinema-dark catalogue for Windows & Android">
+<meta property="og:description" content="Keyboard-first browsing, razor-sharp posters and a watch history that follows you. Free for Windows 10/11 and Android.">
 <meta property="og:url" content="https://cflixdev-projects.github.io/betterflix-site/">
 <meta property="og:image" content="https://cflixdev-projects.github.io/betterflix-site/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="BetterFlix — a cinema-dark catalogue for Windows">
+<meta name="twitter:title" content="BetterFlix — a cinema-dark catalogue for Windows & Android">
 <meta name="twitter:description" content="Keyboard-first browsing, razor-sharp posters and a watch history that follows you.">
 <meta name="twitter:image" content="https://cflixdev-projects.github.io/betterflix-site/assets/og-image.png">
 
@@ -30,10 +30,10 @@
   "@type": "SoftwareApplication",
   "name": "BetterFlix",
   "applicationCategory": "MultimediaApplication",
-  "operatingSystem": "Windows 10, Windows 11",
+  "operatingSystem": "Windows 10, Windows 11, Android 8.0+",
   "softwareVersion": "1.1.0",
-  "downloadUrl": "https://github.com/cflixdev-projects/betterflix-site/releases/download/v1.1.0-win/BetterFlix-Setup-1.1.0.exe",
-  "fileSize": "22.4MB",
+  "downloadUrl": "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.0.exe",
+  "fileSize": "19.2MB",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "publisher": { "@type": "Organization", "name": "CflixDev" }
 }
@@ -50,12 +50,13 @@
 <header class="nav" id="nav">
   <div class="nav-inner">
     <a class="brand" href="#top" aria-label="BetterFlix home">
-      <img src="assets/icon.png" alt="" width="30" height="30">
+      <img src="assets/icon.png?v=1.2.0" alt="" width="30" height="30">
       <span>BetterFlix</span>
     </a>
     <nav class="nav-links" aria-label="Main">
       <a href="#features">Features</a>
-      <a href="#shortcuts">Shortcuts</a>
+      <a href="#artwork">Artwork</a>
+      <a href="#android">Android</a>
       <a href="#download">Download</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -73,95 +74,86 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow"><i class="live"></i> Version 1.1.0 — out now</span>
+        <span class="eyebrow"><i class="live"></i> Version 1.1.0 — Windows &amp; Android</span>
         <h1>Your next watch,<br><em>one keystroke away.</em></h1>
-        <p class="lead">A cinema-dark catalogue for movies and series. Instant search, poster art that stays razor-sharp, and a watch history that follows you across devices.</p>
+        <p class="lead">A cinema-dark catalogue for movies and series. Instant search, poster art that stays razor-sharp, and a watch history that follows you from desktop to phone.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#download">
+          <a class="btn btn-primary" href="downloads/BetterFlix-Setup-1.1.0.exe">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.2 4.4v7.1H3zM11.4 4.2 21 2.8v8.7h-9.6zM3 12.8h7.2v7.1L3 18.8zM11.4 12.8H21v8.7l-9.6-1.4z"/></svg>
             Download for Windows
           </a>
-          <a class="btn btn-ghost" href="https://github.com/cflixdev-projects/betterflix-site/releases/download/v1.1.0-win/BetterFlix-v1.1.0-WIN.rar">Portable build</a>
+          <a class="btn btn-ghost" href="downloads/betterflix-1.0.5.apk">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 6.6 6.4 3.5M15.8 6.6l1.8-3.1M5.5 9h13a1 1 0 0 1 1 1v6.5a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4.5 16.5V10a1 1 0 0 1 1-1Zm3.2 4.2h.01M15.3 13.2h.01"/></svg>
+            Android APK
+          </a>
         </div>
-        <p class="micro">v1.1.0 · 22.4&nbsp;MB · Windows 10/11 · 64-bit<br>Free. No ads. No account needed.</p>
+        <p class="micro">v1.1.0 · 19.2&nbsp;MB · Windows 10/11 · 64-bit<br>Android 1.0.5 · 6.8&nbsp;MB · Android 8+<br>Free. No ads. No account needed.</p>
       </div>
 
-      <div class="mock-wrap" aria-hidden="true">
+      <div class="mock-wrap" id="mockWrap">
         <div class="mock-glow"></div>
-        <div class="app-window" id="appWindow">
-          <div class="app-bar">
-            <span class="dots"><i></i><i></i><i></i></span>
-            <span class="app-bar-title">BetterFlix</span>
-            <span class="app-bar-ver">1.1.0</span>
+        <figure class="shot-frame" id="tiltCard">
+          <div class="shot-scroll" id="shotScroll">
+            <img src="assets/app-windows-tall.jpg?v=1.2.0" alt="The BetterFlix desktop app showing the Now Watching card, Im Trend and Adult Animation rows" width="1550" height="1070" fetchpriority="high">
           </div>
-          <div class="app-shell">
-            <aside class="rail">
-              <span class="rail-item is-active"></span>
-              <span class="rail-item"></span>
-              <span class="rail-item"></span>
-              <span class="rail-item"></span>
-              <span class="rail-dot"></span>
-            </aside>
-            <div class="stage">
-              <div class="stage-top">
-                <div class="tabs"><b>Filme</b><span>Serien</span></div>
-                <div class="mini-search">
-                  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
-                  <span>Search</span>
-                  <kbd>Ctrl F</kbd>
-                </div>
-              </div>
-              <div class="banner">
-                <div class="banner-copy">
-                  <span class="banner-tag">Trending</span>
-                  <strong>Nightfall</strong>
-                  <span class="banner-meta">2026 · Sci-Fi · 2h 06m</span>
-                </div>
-                <span class="banner-play">
-                  <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
-                </span>
-              </div>
-              <div class="row">
-                <div class="row-head"><span>Continue watching</span><i></i></div>
-                <div class="cards">
-                  <span class="card" style="--h:262"><i class="prog" style="--p:62%"></i></span>
-                  <span class="card" style="--h:318"><i class="prog" style="--p:24%"></i></span>
-                  <span class="card" style="--h:18"><i class="prog" style="--p:81%"></i></span>
-                  <span class="card" style="--h:200"><i class="prog" style="--p:12%"></i></span>
-                  <span class="card" style="--h:286"><i class="prog" style="--p:47%"></i></span>
-                  <span class="card" style="--h:344"><i class="prog" style="--p:90%"></i></span>
-                </div>
-              </div>
-              <div class="row row-last">
-                <div class="row-head"><span>Because you watched</span><i></i></div>
-                <div class="cards">
-                  <span class="card" style="--h:36"></span>
-                  <span class="card" style="--h:168"></span>
-                  <span class="card" style="--h:222"></span>
-                  <span class="card" style="--h:104"></span>
-                  <span class="card" style="--h:292"></span>
-                  <span class="card" style="--h:12"></span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="icon-chip"><img src="assets/icon.png" alt="" width="64" height="64"></div>
+          <figcaption class="shot-badge"><i class="live"></i> Now watching · 4 Blocks</figcaption>
+        </figure>
+        <div class="tilt-hint">move to tilt · scroll to glide</div>
+        <div class="icon-chip"><img src="assets/icon.png?v=1.2.0" alt="" width="64" height="64"></div>
       </div>
     </div>
   </section>
 
   <section class="stats wrap" aria-label="At a glance">
-    <div class="stat"><strong>1.1.0</strong><span>current release</span></div>
-    <div class="stat"><strong>22.4 MB</strong><span>installer size</span></div>
+    <div class="stat"><strong>1.1.0</strong><span>desktop release</span></div>
+    <div class="stat"><strong>1.0.5</strong><span>android release</span></div>
     <div class="stat"><strong>720×1040</strong><span>poster masters</span></div>
     <div class="stat"><strong>0</strong><span>accounts required</span></div>
+  </section>
+
+  <!-- ================= real artwork ================= -->
+  <section class="section artwork-sec" id="artwork">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">01 — Real artwork</span>
+        <h2>Posters, drawn at full resolution.</h2>
+        <p>These are actual covers from the library. Each one is cached as a 720×1040 master and drawn from the source — never an upscaled thumbnail, even with cards at 200%.</p>
+      </div>
+    </div>
+    <div class="poster-wall" aria-hidden="true">
+      <div class="poster-track">
+        <img class="poster" src="assets/posters/p01.jpg" alt="">
+        <img class="poster" src="assets/posters/p02.jpg" alt="">
+        <img class="poster" src="assets/posters/p03.jpg" alt="">
+        <img class="poster" src="assets/posters/p04.jpg" alt="">
+        <img class="poster" src="assets/posters/p05.jpg" alt="">
+        <img class="poster" src="assets/posters/p06.jpg" alt="">
+        <img class="poster" src="assets/posters/p07.jpg" alt="">
+        <img class="poster" src="assets/posters/p08.jpg" alt="">
+        <img class="poster" src="assets/posters/p09.jpg" alt="">
+        <img class="poster" src="assets/posters/p10.jpg" alt="">
+        <img class="poster" src="assets/posters/p11.jpg" alt="">
+        <img class="poster" src="assets/posters/p12.jpg" alt="">
+        <img class="poster" src="assets/posters/p01.jpg" alt="">
+        <img class="poster" src="assets/posters/p02.jpg" alt="">
+        <img class="poster" src="assets/posters/p03.jpg" alt="">
+        <img class="poster" src="assets/posters/p04.jpg" alt="">
+        <img class="poster" src="assets/posters/p05.jpg" alt="">
+        <img class="poster" src="assets/posters/p06.jpg" alt="">
+        <img class="poster" src="assets/posters/p07.jpg" alt="">
+        <img class="poster" src="assets/posters/p08.jpg" alt="">
+        <img class="poster" src="assets/posters/p09.jpg" alt="">
+        <img class="poster" src="assets/posters/p10.jpg" alt="">
+        <img class="poster" src="assets/posters/p11.jpg" alt="">
+        <img class="poster" src="assets/posters/p12.jpg" alt="">
+      </div>
+    </div>
   </section>
 
   <section class="section" id="features">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="eyebrow">01 — Why BetterFlix</span>
+        <span class="eyebrow">02 — Why BetterFlix</span>
         <h2>Small app. Serious habits.</h2>
         <p>Everything is tuned for one thing: getting from “what should I watch?” to watching, without friction.</p>
       </div>
@@ -188,8 +180,8 @@
         </article>
         <article class="feature reveal">
           <span class="f-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/></svg></span>
-          <h3>Focus that follows you</h3>
-          <p>The trending row eases into focus as you browse, so the screen always tells you where you are.</p>
+          <h3>Smart, bounded cache</h3>
+          <p>Poster art is capped at 2&nbsp;GB and old, rarely-used masters are cleared automatically. A single button frees it any time.</p>
         </article>
         <article class="feature reveal">
           <span class="f-icon"><svg viewBox="0 0 24 24"><path d="M12 3.5 4.5 6.8v5.4c0 4.2 3.1 7.2 7.5 8.3 4.4-1.1 7.5-4.1 7.5-8.3V6.8z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span>
@@ -200,10 +192,41 @@
     </div>
   </section>
 
+  <!-- ================= android ================= -->
+  <section class="section android-sec" id="android">
+    <div class="wrap android-grid">
+      <div class="android-copy reveal">
+        <span class="eyebrow">03 — Same app, pocket-sized</span>
+        <h2>Carry the catalogue.</h2>
+        <p>The Android build shares the same dark, poster-first layout as the desktop app — same artwork, same history. Sideload the APK and it installs like any normal app.</p>
+        <ul class="check-list">
+          <li>Android 8.0 and newer</li>
+          <li>Poster cache capped at 192&nbsp;MB — fast, never bloated</li>
+          <li>Same watch history and account as the desktop build</li>
+          <li>No Play Store, no accounts required to start</li>
+        </ul>
+        <a class="btn btn-primary" href="downloads/betterflix-1.0.5.apk">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 6.6 6.4 3.5M15.8 6.6l1.8-3.1M5.5 9h13a1 1 0 0 1 1 1v6.5a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4.5 16.5V10a1 1 0 0 1 1-1Zm3.2 4.2h.01M15.3 13.2h.01"/></svg>
+          Download APK · 1.0.5
+        </a>
+        <p class="micro">6.8&nbsp;MB · SHA-256 shown below · enable "Install unknown apps" when prompted.</p>
+      </div>
+
+      <div class="phones reveal">
+        <figure class="phone">
+          <img src="assets/app-android.jpg?v=1.2.0" alt="BetterFlix home screen on Android, cropped to the app interface" width="620" height="1201" loading="lazy">
+        </figure>
+        <figure class="phone">
+          <img src="assets/app-android-2.jpg?v=1.2.0" alt="Scrolling the BetterFlix catalogue on Android" width="620" height="1201" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <section class="section keys-sec" id="shortcuts">
     <div class="wrap keys-grid">
       <div class="keys-copy reveal">
-        <span class="eyebrow">02 — Muscle memory</span>
+        <span class="eyebrow">04 — Muscle memory</span>
         <h2>Driven, not clicked.</h2>
         <p>BetterFlix was built around a keyboard and a remote-sized attention span. Learn five keys and the mouse becomes optional.</p>
         <ul class="key-list">
@@ -226,65 +249,86 @@
   <section class="section" id="download">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="eyebrow">03 — Download</span>
-        <h2>Take it to the big screen.</h2>
-        <p>One installer, two ways to install, no bundled extras. The portable build is there if you’d rather not install at all.</p>
+        <span class="eyebrow">05 — Download</span>
+        <h2>Take it to the big screen — or your pocket.</h2>
+        <p>Choose the installer for a normal Windows app with automatic updates, or the APK for your phone. The portable archive is a no-install fallback — not the recommended path.</p>
       </div>
 
-      <div class="dl-grid">
+      <div class="dl-grid dl-grid-2">
         <article class="dl-card dl-main reveal">
           <div class="dl-card-head">
             <span class="badge">Recommended</span>
-            <span class="dl-size">22.4 MB</span>
+            <span class="dl-size">19.2 MB</span>
           </div>
           <h3>Windows installer</h3>
-          <p class="dl-desc">Adds BetterFlix to the Start Menu, optionally to the Desktop, and registers a clean uninstaller.</p>
+          <p class="dl-desc">The normal way to run BetterFlix on a PC: Start-Menu entry, optional desktop shortcut, a clean uninstaller, and self-updates.</p>
           <ul class="check-list">
             <li>Windows 10 / 11, 64-bit</li>
             <li>Install for all users or just you</li>
             <li>No admin rights needed for a per-user install</li>
-            <li>Automatic update check inside the app</li>
+            <li>Built-in update check — it offers new versions itself</li>
           </ul>
-          <a class="btn btn-primary btn-block" href="https://github.com/cflixdev-projects/betterflix-site/releases/download/v1.1.0-win/BetterFlix-Setup-1.1.0.exe">
+          <a class="btn btn-primary btn-block" href="downloads/BetterFlix-Setup-1.1.0.exe">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.2 4.4v7.1H3zM11.4 4.2 21 2.8v8.7h-9.6zM3 12.8h7.2v7.1L3 18.8zM11.4 12.8H21v8.7l-9.6-1.4z"/></svg>
             Download Setup.exe
           </a>
-          <p class="dl-foot">Version 1.1.0 · <a href="https://github.com/cflixdev-projects/betterflix-site/releases">release notes</a></p>
+          <p class="dl-foot">Version 1.1.0 · <a href="#faq">install help</a></p>
         </article>
 
-        <article class="dl-card reveal">
+        <article class="dl-card dl-android reveal">
           <div class="dl-card-head">
-            <span class="badge badge-quiet">No install</span>
-            <span class="dl-size">24.5 MB</span>
+            <span class="badge">Android</span>
+            <span class="dl-size">6.8 MB</span>
           </div>
-          <h3>Portable build</h3>
-          <p class="dl-desc">Extract the archive anywhere and run <code>AppflixQt.exe</code>. Settings and history stay in your AppData folder, exactly like the installed version.</p>
+          <h3>Android APK</h3>
+          <p class="dl-desc">Sideload the same poster-first catalogue on your phone. Enable “Install unknown apps” for your browser once, then tap the file.</p>
           <ul class="check-list">
-            <li>Carry it on a USB stick</li>
-            <li>Keep the Qt DLLs next to the EXE</li>
-            <li>Same binary and version as the installer</li>
+            <li>Android 8.0 and newer</li>
+            <li>Version 1.0.5 (build 5)</li>
+            <li>192&nbsp;MB image cache — bounded</li>
           </ul>
-          <a class="btn btn-ghost btn-block" href="https://github.com/cflixdev-projects/betterflix-site/releases/download/v1.1.0-win/BetterFlix-v1.1.0-WIN.rar">Download .rar</a>
-          <p class="dl-foot">SHA-256 and checksums below</p>
+          <a class="btn btn-primary btn-block" href="downloads/betterflix-1.0.5.apk">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 6.6 6.4 3.5M15.8 6.6l1.8-3.1M5.5 9h13a1 1 0 0 1 1 1v6.5a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4.5 16.5V10a1 1 0 0 1 1-1Zm3.2 4.2h.01M15.3 13.2h.01"/></svg>
+            Download APK
+          </a>
+          <p class="dl-foot">Sideload · not on Google Play</p>
         </article>
       </div>
 
-      <div class="sha reveal">
-        <div class="sha-text">
-          <span class="sha-label">SHA-256 · BetterFlix-Setup-1.1.0.exe</span>
-          <code id="shaValue">75bab8a7b9792c2c89c8a245cbb5a948c992a21c013467af392f1df1dd79d2cc</code>
+      <aside class="portable reveal">
+        <div class="portable-copy">
+          <span class="badge badge-quiet">No install</span>
+          <h3>Portable build</h3>
+          <p>Only if you can’t install: extract the <code>.rar</code> and run <code>AppflixQt.exe</code>. Same binary and data folder — but no Start-Menu entry, no uninstaller, and updates are manual.</p>
         </div>
-        <button class="btn btn-quiet btn-sm" id="copySha" type="button">Copy</button>
+        <a class="btn btn-ghost" href="downloads/BetterFlix-v1.1.0-WIN.rar">Download portable · 20.9 MB</a>
+      </aside>
+
+      <div class="sha-stack reveal">
+        <div class="sha">
+          <div class="sha-text">
+            <span class="sha-label">SHA-256 · BetterFlix-Setup-1.1.0.exe</span>
+            <code class="sha-value">E2ACBAE7BA89BD517848A0228DD0345D031151AD6CB796A7AE5DE3122290898A</code>
+          </div>
+          <button class="btn btn-quiet btn-sm sha-copy" type="button">Copy</button>
+        </div>
+        <div class="sha">
+          <div class="sha-text">
+            <span class="sha-label">SHA-256 · betterflix-1.0.5.apk</span>
+            <code class="sha-value">C877A89284502B72BD1FF98F39F12DCFB08D6CB935E625863F1A21C7ABA8A9DF</code>
+          </div>
+          <button class="btn btn-quiet btn-sm sha-copy" type="button">Copy</button>
+        </div>
       </div>
 
-      <p class="note reveal">BetterFlix is an independent build and is not code-signed yet, so Windows SmartScreen may ask you to confirm the first launch. Choose <b>More info → Run anyway</b>.</p>
+      <p class="note reveal">BetterFlix is an independent build and is not code-signed yet, so Windows SmartScreen may ask you to confirm the first launch. Choose <b>More info → Run anyway</b>. The SHA-256 above lets you verify the exact file you received.</p>
     </div>
   </section>
 
   <section class="section" id="faq">
     <div class="wrap faq-wrap">
       <div class="section-head reveal">
-        <span class="eyebrow">04 — Questions</span>
+        <span class="eyebrow">06 — Questions</span>
         <h2>Good to know.</h2>
       </div>
       <div class="faq reveal">
@@ -293,16 +337,24 @@
           <p>Yes. There is no purchase, no subscription and no ads in the app. You only need an account if you want your watch history synced between devices — a local profile works without one.</p>
         </details>
         <details>
+          <summary>Does the Windows app update itself?</summary>
+          <p>Yes. At launch it checks a public version file; if a newer build exists it asks whether to update, downloads the installer with a progress bar, verifies its SHA-256, and runs it — the same idea as an app-store update, not just “open a web page”.</p>
+        </details>
+        <details>
           <summary>“All users” or “just me” — which should I pick?</summary>
           <p><b>Just me</b> installs into your own user folder, needs no administrator password, and lets future updates replace files silently. Pick it unless several Windows accounts share the PC. <b>All users</b> installs into <code>Program Files</code>, shows up for every account, and asks for admin rights once — and again for each update.</p>
         </details>
         <details>
-          <summary>Where is my data stored?</summary>
-          <p>Everything lives in <code>%APPDATA%\BetterFlix\BetterFlix</code>: <code>watch_history.json</code> and <code>watch_state.txt</code> for the local profile, <code>users\&lt;id&gt;\</code> for each signed-in account, plus <code>posters\</code> and <code>net-cache\</code> artwork caches you can safely delete.</p>
+          <summary>Should I use the installer or the portable .rar?</summary>
+          <p>Use the <b>installer</b>. It creates the Start-Menu entry and shortcut, registers the uninstaller, and is what the built-in updater expects. The portable <code>.rar</code> exists only for a USB stick or a PC where you cannot install software: extract it and run <code>AppflixQt.exe</code>, but you update it by hand.</p>
         </details>
         <details>
-          <summary>Does it work on Windows 10?</summary>
-          <p>Yes — Windows 10 or 11, 64-bit. The build bundles the Qt 6 runtime, so there is nothing else to install. Allow around 120 MB of disk space, plus room for the poster cache.</p>
+          <summary>How do I install the Android APK?</summary>
+          <p>Download the APK, then open it from your browser’s downloads. Android will ask you to allow “Install unknown apps” for that app — allow it once, tap Install, and you’re done. Updates are side-loaded the same way.</p>
+        </details>
+        <details>
+          <summary>Where is my data stored?</summary>
+          <p>On Windows everything lives in <code>%APPDATA%\BetterFlix\BetterFlix</code>: history and watch state, per-account folders, plus <code>posters\</code> and <code>net-cache\</code>. The poster cache is capped at 2&nbsp;GB and can be cleared from Settings → Maintenance.</p>
         </details>
         <details>
           <summary>Why does Windows show a SmartScreen warning?</summary>
@@ -310,17 +362,17 @@
         </details>
         <details>
           <summary>How do I uninstall it?</summary>
-          <p>Settings → Apps → Installed apps → BetterFlix → Uninstall, or run the uninstaller in the install folder. Your watch history in AppData is intentionally left in place so it survives a reinstall; delete that folder if you want a clean slate.</p>
+          <p>Settings → Apps → Installed apps → BetterFlix → Uninstall, or use the <b>App deinstallieren</b> button inside the app’s Settings. Your watch history in AppData is intentionally left in place so it survives a reinstall; delete that folder if you want a clean slate.</p>
         </details>
       </div>
     </div>
   </section>
 
   <section class="closing wrap reveal">
-    <img src="assets/icon.png" alt="" width="56" height="56">
+    <img src="assets/icon.png?v=1.2.0" alt="" width="56" height="56">
     <h2>Ready when you are.</h2>
-    <p>22.4 MB, one UAC prompt at most, zero accounts required.</p>
-    <a class="btn btn-primary" href="https://github.com/cflixdev-projects/betterflix-site/releases/download/v1.1.0-win/BetterFlix-Setup-1.1.0.exe">Download BetterFlix 1.1.0</a>
+    <p>19.2&nbsp;MB, one UAC prompt at most, zero accounts required — on Windows and Android.</p>
+    <a class="btn btn-primary" href="downloads/BetterFlix-Setup-1.1.0.exe">Download BetterFlix 1.1.0</a>
   </section>
 
 </main>
@@ -328,17 +380,17 @@
 <footer class="footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <img src="assets/icon.png" alt="" width="26" height="26">
+      <img src="assets/icon.png?v=1.2.0" alt="" width="26" height="26">
       <div>
         <strong>BetterFlix</strong>
-        <span>Cinema-dark, keyboard-first. For Windows.</span>
+        <span>Cinema-dark, keyboard-first. Windows &amp; Android.</span>
       </div>
     </div>
     <nav class="footer-links" aria-label="Footer">
       <a href="#features">Features</a>
+      <a href="#artwork">Artwork</a>
       <a href="#download">Download</a>
       <a href="#faq">FAQ</a>
-      <a href="https://github.com/cflixdev-projects/betterflix-site/releases">Releases</a>
     </nav>
   </div>
   <div class="wrap footer-bottom">
@@ -347,6 +399,6 @@
   </div>
 </footer>
 
-<script src="main.js?v=1.1.0"></script>
+<script src="main.js?v=1.2.0"></script>
 </body>
 </html>
