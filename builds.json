@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T06:45:07Z",
+  "updated": "2026-12-05T06:48:18Z",
   "note": "Known BetterFlix builds. status: active = normal, deprecated = works but nudges to update, blocked = app shows the message and exits. Builds not listed here are treated as active.",
   "builds": [
     {
@@ -10,8 +10,8 @@
       "file": "downloads/betterflix-1.0.5.apk",
       "sha256": "C877A89284502B72BD1FF98F39F12DCFB08D6CB935E625863F1A21C7ABA8A9DF",
       "released": "2026-12-05",
-      "status": "active",
-      "message": ""
+      "status": "blocked",
+      "message": "Gate test: please update."
     },
     {
       "id": "win-1.1.0",
@@ -21,8 +21,8 @@
       "file": "downloads/BetterFlix-Setup-1.1.0.exe",
       "sha256": "E2ACBAE7BA89BD517848A0228DD0345D031151AD6CB796A7AE5DE3122290898A",
       "released": "2026-12-05",
-      "status": "blocked",
-      "message": "Gate test: this build is discontinued."
+      "status": "active",
+      "message": ""
     }
   ]
 }
