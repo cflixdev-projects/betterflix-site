@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T02:26:23Z",
+  "updated": "2026-12-06T02:31:26Z",
   "note": "Known BetterFlix builds. status: active = normal, deprecated = works but nudges to update, blocked = app shows the message and exits. Builds not listed here are treated as active.",
   "announcement": {
     "id": "ann-none",
@@ -13,6 +13,17 @@
   },
   "builds": [
     {
+      "id": "android-1.0.10",
+      "platform": "android",
+      "version": "1.0.10",
+      "versionCode": 10,
+      "file": "downloads/betterflix-1.0.10.apk",
+      "sha256": "7160211B5936B1B8C751E025D9061240AFC666B3A4FBB98D0E5A986115423ECE",
+      "released": "2026-12-06",
+      "status": "active",
+      "message": ""
+    },
+    {
       "id": "android-1.0.9",
       "platform": "android",
       "version": "1.0.9",
@@ -20,8 +31,8 @@
       "file": "downloads/betterflix-1.0.9.apk",
       "sha256": "FA9A5CFFCD7FD5CAF0C611B399BCCEE7BA2CA447371F99B880CCA5E17CC27A8B",
       "released": "2026-12-06",
-      "status": "active",
-      "message": ""
+      "status": "deprecated",
+      "message": "Neue Version verfügbar (1.0.10). Bitte aktualisieren."
     },
     {
       "id": "android-1.0.8",
