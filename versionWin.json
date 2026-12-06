@@ -1,6 +1,6 @@
 {
-  "version": "1.1.2",
-  "download_url": "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.2.exe",
-  "sha256": "4c9e5e36aa282dca91ed211bb399494a58550aa9bbd565b228ca59d4a6e2bd57",
-  "changelog": "Fix: mode switch (Filme/Serien) no longer freezes sometimes; category cache is kept in memory. Includes 1.1.1 admin/remote fixes."
+  "version": "1.1.3",
+  "download_url": "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.3.exe",
+  "sha256": "319cea3d7b8073453f7328acff85ad0209e906363bb3ee5359c13cb51ee76ac5",
+  "changelog": "Fix: account/block messages shown clearly (no misleading version message), deprecated update nudge shows on every app open, mode-switch freeze fixed."
 }

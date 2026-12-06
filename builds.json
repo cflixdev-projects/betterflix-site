@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T01:22:39Z",
+  "updated": "2026-12-06T01:53:19Z",
   "note": "Known BetterFlix builds. status: active = normal, deprecated = works but nudges to update, blocked = app shows the message and exits. Builds not listed here are treated as active.",
   "announcement": {
     "id": "ann-none",
@@ -13,6 +13,17 @@
   },
   "builds": [
     {
+      "id": "android-1.0.7",
+      "platform": "android",
+      "version": "1.0.7",
+      "versionCode": 7,
+      "file": "downloads/betterflix-1.0.7.apk",
+      "sha256": "02EEE5CD246E2209A380C4DB8A00358E4421290F06A2090BB34B62AB4CA17AE7",
+      "released": "2026-12-06",
+      "status": "active",
+      "message": ""
+    },
+    {
       "id": "android-1.0.6",
       "platform": "android",
       "version": "1.0.6",
@@ -20,8 +31,8 @@
       "file": "downloads/betterflix-1.0.6.apk",
       "sha256": "635A29E4A8A5CE3BF3BA0870EAC3099012C3893779B0AB7F43B62B132396D3DB",
       "released": "2026-12-06",
-      "status": "active",
-      "message": ""
+      "status": "deprecated",
+      "message": "Neue Version 1.0.7 verfuegbar. Bitte aktualisieren."
     },
     {
       "id": "android-1.0.5",
@@ -35,6 +46,17 @@
       "message": "Neue Version 1.0.6 verfuegbar. Bitte aktualisieren."
     },
     {
+      "id": "win-1.1.3",
+      "platform": "windows",
+      "version": "1.1.3",
+      "versionCode": 11300,
+      "file": "downloads/BetterFlix-Setup-1.1.3.exe",
+      "sha256": "319CEA3D7B8073453F7328ACFF85AD0209E906363BB3EE5359C13CB51EE76AC5",
+      "released": "2026-12-06",
+      "status": "active",
+      "message": ""
+    },
+    {
       "id": "win-1.1.2",
       "platform": "windows",
       "version": "1.1.2",
@@ -42,8 +64,8 @@
       "file": "downloads/BetterFlix-Setup-1.1.2.exe",
       "sha256": "4C9E5E36AA282DCA91ED211BB399494A58550AA9BBD565B228CA59D4A6E2BD57",
       "released": "2026-12-06",
-      "status": "active",
-      "message": ""
+      "status": "deprecated",
+      "message": "Neue Version 1.1.3 verfuegbar. Bitte aktualisieren."
     },
     {
       "id": "win-1.1.1",
