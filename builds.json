@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T05:25:56Z",
+  "updated": "2026-12-06T08:56:55Z",
   "note": "Known BetterFlix builds. status: active = normal, deprecated = works but nudges to update, blocked = app shows the message and exits. Builds not listed here are treated as active.",
   "announcement": {
     "id": "ann-none",
@@ -13,6 +13,17 @@
   },
   "builds": [
     {
+      "id": "windows-1.1.5",
+      "platform": "windows",
+      "version": "1.1.5",
+      "versionCode": 11500,
+      "file": "downloads/BetterFlix-Setup-1.1.5.exe",
+      "sha256": "DC83F16F751708DDB055C2CA96805748AE71D494CB20A3363F787EE6EF9F0725",
+      "released": "2026-12-06",
+      "status": "active",
+      "message": ""
+    },
+    {
       "id": "windows-1.1.4",
       "platform": "windows",
       "version": "1.1.4",
@@ -20,8 +31,8 @@
       "file": "downloads/BetterFlix-Setup-1.1.4.exe",
       "sha256": "A2A2D0CE49340CF7BF3A95E5422B94CF69AD69DF259974675793EAAEBCA4D995",
       "released": "2026-12-07",
-      "status": "active",
-      "message": ""
+      "status": "deprecated",
+      "message": "Neue Version verfügbar (1.1.5). Bitte aktualisieren."
     },
     {
       "id": "android-1.1.1",
@@ -120,7 +131,7 @@
       "sha256": "319CEA3D7B8073453F7328ACFF85AD0209E906363BB3EE5359C13CB51EE76AC5",
       "released": "2026-12-06",
       "status": "deprecated",
-      "message": "Neue Version verfügbar (1.1.4). Bitte aktualisieren."
+      "message": "Neue Version verfügbar (1.1.5). Bitte aktualisieren."
     },
     {
       "id": "win-1.1.2",
@@ -131,7 +142,7 @@
       "sha256": "4C9E5E36AA282DCA91ED211BB399494A58550AA9BBD565B228CA59D4A6E2BD57",
       "released": "2026-12-06",
       "status": "deprecated",
-      "message": "Neue Version verfügbar (1.1.4). Bitte aktualisieren."
+      "message": "Neue Version verfügbar (1.1.5). Bitte aktualisieren."
     },
     {
       "id": "win-1.1.1",
@@ -142,7 +153,7 @@
       "sha256": "895913156BED19B54FE77DE698B41B4A7AC6438058DE194E47B4752F8E1A6E27",
       "released": "2026-12-06",
       "status": "deprecated",
-      "message": "Neue Version verfügbar (1.1.4). Bitte aktualisieren."
+      "message": "Neue Version verfügbar (1.1.5). Bitte aktualisieren."
     },
     {
       "id": "win-1.1.0",
@@ -153,7 +164,7 @@
       "sha256": "E2ACBAE7BA89BD517848A0228DD0345D031151AD6CB796A7AE5DE3122290898A",
       "released": "2026-12-05",
       "status": "deprecated",
-      "message": "Neue Version verfügbar (1.1.4). Bitte aktualisieren."
+      "message": "Neue Version verfügbar (1.1.5). Bitte aktualisieren."
     }
   ]
 }
