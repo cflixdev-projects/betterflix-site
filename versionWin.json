@@ -1,6 +1,6 @@
 {
   "version": "1.1.1",
   "download_url": "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.1.exe",
-  "sha256": "431e2a40b6628ec11090f84b800250c6064902c14bee7159893ee5ea5d1f5b72",
+  "sha256": "895913156bed19b54fe77de698b41b4a7ac6438058de194e47b4752f8e1a6e27",
   "changelog": "Admin panel: shield icon, readable PIN/password fields, refresh timestamp and more reliable history loading. Remote messages poll faster (15s) and once-messages no longer repeat. Mode switching is smoother (cache-first)."
 }
