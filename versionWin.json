@@ -1,6 +1,6 @@
 {
-  "version": "1.1.1",
-  "download_url": "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.1.exe",
-  "sha256": "895913156bed19b54fe77de698b41b4a7ac6438058de194e47b4752f8e1a6e27",
-  "changelog": "Admin panel: shield icon, readable PIN/password fields, refresh timestamp and more reliable history loading. Remote messages poll faster (15s) and once-messages no longer repeat. Mode switching is smoother (cache-first)."
+  "version": "1.1.2",
+  "download_url": "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.2.exe",
+  "sha256": "4c9e5e36aa282dca91ed211bb399494a58550aa9bbd565b228ca59d4a6e2bd57",
+  "changelog": "Fix: mode switch (Filme/Serien) no longer freezes sometimes; category cache is kept in memory. Includes 1.1.1 admin/remote fixes."
 }
