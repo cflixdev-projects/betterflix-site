@@ -1,6 +1,6 @@
 {
-  "version": "1.1.5",
-  "download_url": "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.5.exe",
-  "sha256": "dc83f16f751708ddb055c2ca96805748ae71d494cb20a3363f787ee6ef9f0725",
-  "changelog": "Dezente lila Button-Rahmen, lila Hover-Tint; stabilere Updates."
+  "version": "1.1.6",
+  "download_url": "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.6.exe",
+  "sha256": "27b034b4c0d23d35f399a1218f57506f534c150656dcaa9b8dd401e57ffbcc35",
+  "changelog": "Geblurtes Poster-Backdrop mit weichem Crossfade, Glas-UI mit einstellbarer Secondary-Farbe, Poppins-Schrift, smoothes Scrollen und mehr Netflix-Filme."
 }
