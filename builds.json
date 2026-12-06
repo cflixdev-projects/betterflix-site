@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T02:39:55Z",
+  "updated": "2026-12-06T05:09:49Z",
   "note": "Known BetterFlix builds. status: active = normal, deprecated = works but nudges to update, blocked = app shows the message and exits. Builds not listed here are treated as active.",
   "announcement": {
     "id": "ann-none",
@@ -13,6 +13,17 @@
   },
   "builds": [
     {
+      "id": "android-1.1.1",
+      "platform": "android",
+      "version": "1.1.1",
+      "versionCode": 12,
+      "file": "downloads/betterflix-1.1.1.apk",
+      "sha256": "B68CE1331619A92A3083E35AC30D0843F7B4D3CD9353C42FFE0A2020DBE7ABD4",
+      "released": "2026-12-07",
+      "status": "active",
+      "message": ""
+    },
+    {
       "id": "android-1.1.0",
       "platform": "android",
       "version": "1.1.0",
@@ -20,8 +31,8 @@
       "file": "downloads/betterflix-1.1.0.apk",
       "sha256": "5777A3D5957E4CD01BF45C736057A0789C0E143AEC9FDCE68342834008821B07",
       "released": "2026-12-06",
-      "status": "active",
-      "message": ""
+      "status": "deprecated",
+      "message": "Neue Version verfügbar (1.1.1). Bitte aktualisieren."
     },
     {
       "id": "android-1.0.10",
@@ -32,7 +43,7 @@
       "sha256": "442D914F6D42DFEEC11F1F7351ED273BE0FB3C75D418011D963E4DAC3C53DC6B",
       "released": "2026-12-06",
       "status": "deprecated",
-      "message": "Neue Version verfügbar (1.1.0). Bitte aktualisieren."
+      "message": "Neue Version verfügbar (1.1.1). Bitte aktualisieren."
     },
     {
       "id": "android-1.0.9",
@@ -43,7 +54,7 @@
       "sha256": "FA9A5CFFCD7FD5CAF0C611B399BCCEE7BA2CA447371F99B880CCA5E17CC27A8B",
       "released": "2026-12-06",
       "status": "deprecated",
-      "message": "Neue Version verfügbar (1.1.0). Bitte aktualisieren."
+      "message": "Neue Version verfügbar (1.1.1). Bitte aktualisieren."
     },
     {
       "id": "android-1.0.8",
@@ -54,7 +65,7 @@
       "sha256": "733524BBB30FF14FC454FA769DB75DB377325EA6E06281F5824281CA476C0B92",
       "released": "2026-12-06",
       "status": "deprecated",
-      "message": "Neue Version verfügbar (1.1.0). Bitte aktualisieren."
+      "message": "Neue Version verfügbar (1.1.1). Bitte aktualisieren."
     },
     {
       "id": "android-1.0.7",
@@ -65,7 +76,7 @@
       "sha256": "F0385875F6E5083E96D50E7702AB9B076707A75403C04C5CF9DF25633F1EA490",
       "released": "2026-12-06",
       "status": "deprecated",
-      "message": "Neue Version verfügbar (1.1.0). Bitte aktualisieren."
+      "message": "Neue Version verfügbar (1.1.1). Bitte aktualisieren."
     },
     {
       "id": "android-1.0.6",
@@ -76,7 +87,7 @@
       "sha256": "635A29E4A8A5CE3BF3BA0870EAC3099012C3893779B0AB7F43B62B132396D3DB",
       "released": "2026-12-06",
       "status": "deprecated",
-      "message": "Neue Version verfügbar (1.1.0). Bitte aktualisieren."
+      "message": "Neue Version verfügbar (1.1.1). Bitte aktualisieren."
     },
     {
       "id": "android-1.0.5",
@@ -87,7 +98,7 @@
       "sha256": "C877A89284502B72BD1FF98F39F12DCFB08D6CB935E625863F1A21C7ABA8A9DF",
       "released": "2026-12-05",
       "status": "deprecated",
-      "message": "Neue Version verfügbar (1.1.0). Bitte aktualisieren."
+      "message": "Neue Version verfügbar (1.1.1). Bitte aktualisieren."
     },
     {
       "id": "win-1.1.3",
