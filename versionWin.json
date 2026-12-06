@@ -1,6 +1,6 @@
 {
   "version": "1.1.4",
   "download_url": "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.4.exe",
-  "sha256": "4bb9158854eb3a92bfa9e4067129cd6c0c6cce8d4212ba0970cfa6007e994d40",
+  "sha256": "a2a2d0ce49340cf7bf3a95e5422b94cf69ad69df259974675793eaaebca4d995",
   "changelog": "Fix: In-App-Update bei veralteten/Announcement-Builds, Block-/Deprecation-Handling stabilisiert."
 }
