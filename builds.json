@@ -1,25 +1,28 @@
 {
-  "updated": "2026-12-05T07:15:57Z",
+  "updated": "2026-12-06T00:02:42Z",
   "note": "Known BetterFlix builds. status: active = normal, deprecated = works but nudges to update, blocked = app shows the message and exits. Builds not listed here are treated as active.",
   "announcement": {
-    "id": "ann-20261205071557",
-    "enabled": true,
-    "title": "betterflix",
-    "message": "hallo test",
-    "platforms": [
-      "windows",
-      "android"
-    ],
-    "buttons": [
-      {
-        "label": "famguy1",
-        "url": "https://loritrainingstate.com/e/niaphownsl9b"
-      }
-    ],
+    "id": "ann-none",
+    "enabled": false,
+    "title": "",
+    "message": "",
+    "platforms": [],
+    "buttons": [],
     "once": true,
     "dismissible": true
   },
   "builds": [
+    {
+      "id": "android-1.0.6",
+      "platform": "android",
+      "version": "1.0.6",
+      "versionCode": 6,
+      "file": "downloads/betterflix-1.0.6.apk",
+      "sha256": "635A29E4A8A5CE3BF3BA0870EAC3099012C3893779B0AB7F43B62B132396D3DB",
+      "released": "2026-12-06",
+      "status": "active",
+      "message": ""
+    },
     {
       "id": "android-1.0.5",
       "platform": "android",
@@ -28,6 +31,17 @@
       "file": "downloads/betterflix-1.0.5.apk",
       "sha256": "C877A89284502B72BD1FF98F39F12DCFB08D6CB935E625863F1A21C7ABA8A9DF",
       "released": "2026-12-05",
+      "status": "deprecated",
+      "message": "Neue Version 1.0.6 verfuegbar. Bitte aktualisieren."
+    },
+    {
+      "id": "win-1.1.1",
+      "platform": "windows",
+      "version": "1.1.1",
+      "versionCode": 11100,
+      "file": "downloads/BetterFlix-Setup-1.1.1.exe",
+      "sha256": "431E2A40B6628EC11090F84B800250C6064902C14BEE7159893EE5EA5D1F5B72",
+      "released": "2026-12-06",
       "status": "active",
       "message": ""
     },
@@ -39,8 +53,8 @@
       "file": "downloads/BetterFlix-Setup-1.1.0.exe",
       "sha256": "E2ACBAE7BA89BD517848A0228DD0345D031151AD6CB796A7AE5DE3122290898A",
       "released": "2026-12-05",
-      "status": "active",
-      "message": ""
+      "status": "deprecated",
+      "message": "Neue Version 1.1.1 verfuegbar. Bitte aktualisieren."
     }
   ]
 }

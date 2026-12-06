@@ -1,6 +1,6 @@
 {
-  "version": "1.1.0",
-  "download_url": "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.0.exe",
-  "sha256": "E2ACBAE7BA89BD517848A0228DD0345D031151AD6CB796A7AE5DE3122290898A",
-  "changelog": "Settings now has a maintenance panel: clear the poster cache, open the website, or uninstall the app. Poster artwork is capped at 2 GB with automatic least-recently-used cleanup. The updater can now download and install new versions by itself."
+  "version": "1.1.1",
+  "download_url": "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.1.exe",
+  "sha256": "431e2a40b6628ec11090f84b800250c6064902c14bee7159893ee5ea5d1f5b72",
+  "changelog": "Admin panel: shield icon, readable PIN/password fields, refresh timestamp and more reliable history loading. Remote messages poll faster (15s) and once-messages no longer repeat. Mode switching is smoother (cache-first)."
 }
