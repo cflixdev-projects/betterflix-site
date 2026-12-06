@@ -1,11 +1,28 @@
-# BetterFlix — website
+# BetterFlix - website
 
 Static one-page site for the BetterFlix Windows client.
 
 - `index.html`, `styles.css`, `main.js`
-- `assets/` — app icon, favicons, Inter font files, Open Graph card
+- `assets/` - app icon, favicons, Open Graph card
 - Published with GitHub Pages from `main` (root)
 
-Downloads point at this repository's release `v1.1.3-win / v1.0.7-android`.
+## Releasing a Windows build
+
+1. Copy the new installer and portable archive into `downloads/`.
+2. Run the helper, which updates `versionWin.json` (version, URL, SHA-256 and
+   the changelog text shown in the in-app update popup) and adds the build to
+   `builds.json` as active, deprecating the previous one:
+
+   ```powershell
+   .\release.ps1 -Version 1.1.6 -Changelog "Blur backdrop, glass UI, Poppins" `
+                 -Installer .\downloads\BetterFlix-Setup-1.1.6.exe
+   ```
+
+3. Update the version strings/links in `index.html`.
+4. `git add -A; git commit -m "Release 1.1.6"; git push`
+
+The `changelog` field in `versionWin.json` is what the EXE shows in its update
+dialog - keep it short and user-facing. `builds.json` controls the admin panel
+and the deprecation nudge for old versions.
 
 The application source lives in a separate private repository.
