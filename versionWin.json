@@ -1,6 +1,6 @@
 {
-    "version":  "1.1.11",
-    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.11.exe",
-    "sha256":  "370f1d451684acb731092081eebe516048fb1998cfd95e8fad37b6368b35a6b1",
-    "changelog":  "Suche stabilisiert: kein Flackern mehr beim Tippen oder Löschen, veraltete Antworten werden verworfen. Das Lösch-X im Suchfeld ist größer und leichter zu treffen."
+    "version":  "1.1.12",
+    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.12.exe",
+    "sha256":  "6fa0ce80fed2d0cc9fcfc561e9882ac179b5c45818b17ae790708912d4fd5143",
+    "changelog":  "Update-Prüfung umgeht jetzt den 10-Minuten-Cache der Seite, damit eine frisch veröffentlichte Version sofort beim nächsten Start erkannt wird."
 }
