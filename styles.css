@@ -568,55 +568,65 @@ p { margin: 0; }
   to { transform: translateX(-50%); }
 }
 
-/* --- what's new ------------------------------------------------- */
+/* --- update log -------------------------------------------------- */
 
-.whatsnew { margin-top: 34px; }
-.wn-head {
+/* Sits after the downloads: one calm panel, version on the right, one line
+   per change. No cards, no repeated borders. */
+.updatelog { margin-top: 40px; }
+.ul-head {
   display: flex;
-  align-items: baseline;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 14px;
+  gap: 24px;
+  margin-bottom: 20px;
 }
-.wn-link {
-  font-size: 0.9rem;
+.ul-title {
+  margin-top: 12px;
+  font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+  letter-spacing: -0.02em;
+}
+.ul-version {
+  display: grid;
+  justify-items: end;
+  gap: 1px;
+  padding-bottom: 4px;
+  flex: none;
+}
+.ul-v {
+  font-family: "Poppins", "Inter", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   color: var(--accent-2);
-  border-bottom: 1px solid rgba(185, 185, 255, 0.35);
-  padding-bottom: 2px;
-  transition: color 0.15s ease, border-color 0.15s ease;
 }
-.wn-link:hover { color: #fff; border-color: rgba(255, 255, 255, 0.5); }
-.wn-list {
+.ul-date { font-size: 0.74rem; color: var(--muted-2); letter-spacing: 0.01em; }
+.ul-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-}
-.wn-list li {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 18px 18px 20px;
-  border-radius: 16px;
   border: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.014));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.028), rgba(255, 255, 255, 0.006));
   overflow: hidden;
 }
-.wn-list li::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto auto 0;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, var(--accent), transparent 70%);
-  opacity: 0.55;
+.ul-list li {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 176px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: baseline;
+  padding: 15px 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
-.wn-list strong { font-size: 1rem; letter-spacing: -0.01em; }
-.wn-list span { color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+.ul-list li:first-child { border-top: 0; }
+.ul-n {
+  font-family: "Poppins", "Inter", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--muted-2);
+}
+.ul-list strong { font-size: 0.98rem; letter-spacing: -0.01em; }
+.ul-list li > span:last-child { color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
 
 /* --- sections --------------------------------------------------- */
 
@@ -840,12 +850,12 @@ kbd {
 .dl-card {
   position: relative;
   padding: 30px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.10);
   border-radius: var(--radius-lg);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.028));
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
-  backdrop-filter: blur(22px) saturate(150%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18),
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.052), rgba(255, 255, 255, 0.016));
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  backdrop-filter: blur(14px) saturate(130%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12),
               0 26px 60px -42px rgba(0, 0, 0, 0.95);
   display: flex;
   flex-direction: column;
@@ -857,15 +867,15 @@ kbd {
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(200deg, rgba(255, 255, 255, 0.10), transparent 34%);
+  background: linear-gradient(200deg, rgba(255, 255, 255, 0.07), transparent 34%);
 }
 .dl-main {
-  border-color: rgba(184, 184, 255, 0.26);
+  border-color: rgba(184, 184, 255, 0.18);
   background:
-    radial-gradient(110% 85% at 100% 0%, rgba(138, 138, 255, 0.16), transparent 56%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.032));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22),
-              0 30px 70px -46px rgba(138, 138, 255, 0.5);
+    radial-gradient(110% 85% at 100% 0%, rgba(138, 138, 255, 0.10), transparent 56%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.062), rgba(255, 255, 255, 0.018));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14),
+              0 30px 70px -46px rgba(138, 138, 255, 0.38);
 }
 .dl-card-head {
   display: flex;
@@ -943,10 +953,10 @@ kbd {
 .dl-foot a:hover { border-bottom-color: var(--accent-2); }
 
 .dl-android {
-  border-color: rgba(184, 184, 255, 0.2);
+  border-color: rgba(184, 184, 255, 0.14);
   background:
-    radial-gradient(110% 85% at 100% 0%, rgba(120, 110, 255, 0.12), transparent 56%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.026));
+    radial-gradient(110% 85% at 100% 0%, rgba(120, 110, 255, 0.08), transparent 56%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.014));
 }
 
 /* One-account-two-devices line under the download cards. */
@@ -1176,7 +1186,6 @@ kbd {
 
 @media (max-width: 1040px) {
   .features { grid-template-columns: repeat(2, 1fr); }
-  .wn-list { grid-template-columns: repeat(2, 1fr); }
   .hero-grid { grid-template-columns: 1fr; }
   .mock-region { margin-top: 26px; }
   .mock-wrap { max-width: 620px; margin-inline: auto; }
@@ -1232,9 +1241,14 @@ kbd {
   .portable .btn { flex: 1 1 auto; justify-content: center; }
 }
 
+@media (max-width: 760px) {
+  .ul-list li { grid-template-columns: 30px minmax(0, 1fr); gap: 12px; }
+  .ul-list li > span:last-child { grid-column: 2; }
+  .ul-head { align-items: flex-start; }
+}
 @media (max-width: 520px) {
   .cta-row .btn { flex: 1 1 100%; }
-  .features, .wn-list { grid-template-columns: 1fr; }
+  .features { grid-template-columns: 1fr; }
   .phones { grid-template-columns: 1fr; max-width: 262px; gap: 22px; }
   .poster { width: 128px; height: 184px; }
   .phones { gap: 12px; }
