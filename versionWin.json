@@ -1,6 +1,6 @@
 {
-    "version":  "1.1.9",
-    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.9.exe",
-    "sha256":  "b29d08088a9598500af1fbe58d1e8ae2b4753e9b53b0b568cb7737e9c3e21ecc",
-    "changelog":  "Stärkerer Glas-Blur in Einstellungen, Konto und Verlauf, schmalere Suche mit fetter Überschrift und neuem Lösch-Icon, Poster behalten ihren Schatten beim Hover und flüssigere Animationen."
+    "version":  "1.1.10",
+    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.10.exe",
+    "sha256":  "d59883a1a71fdac09ef684b7bab11d9f80ca51eaa0d85fb0120a7d5bac8ab7dc",
+    "changelog":  "Weiches Ein- und Ausblenden der Suchergebnisse beim Löschen der Suche und ein größeres, leichter treffbares Lösch-Icon im Suchfeld."
 }
