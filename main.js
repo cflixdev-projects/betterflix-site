@@ -133,7 +133,6 @@ if (pinRegion && pinSticky && pinViewport && pinTarget) {
 
 // Reading progress + pointer spotlight --------------------------------------
 const progress = document.querySelector(".scroll-progress");
-const hero = document.querySelector(".hero");
 let chromeQueued = false;
 
 const applyChrome = () => {
@@ -154,16 +153,13 @@ applyChrome();
 window.addEventListener("scroll", queueChrome, { passive: true });
 window.addEventListener("resize", queueChrome);
 
-if (hero && finePointer.matches && !reducedMotion.matches) {
-  hero.addEventListener("pointermove", (event) => {
-    const rect = hero.getBoundingClientRect();
-    hero.style.setProperty("--mx", (((event.clientX - rect.left) / rect.width) * 100).toFixed(1) + "%");
-    hero.style.setProperty("--my", (((event.clientY - rect.top) / rect.height) * 100).toFixed(1) + "%");
-  });
-  hero.addEventListener("pointerleave", () => {
-    hero.style.removeProperty("--mx");
-    hero.style.removeProperty("--my");
-  });
+// The soft light follows the pointer over the whole page, not just the hero.
+if (finePointer.matches && !reducedMotion.matches) {
+  window.addEventListener("pointermove", (event) => {
+    const root = document.documentElement;
+    root.style.setProperty("--mx", event.clientX.toFixed(0) + "px");
+    root.style.setProperty("--my", event.clientY.toFixed(0) + "px");
+  }, { passive: true });
 }
 
 // Copy checksum buttons (there is one per download).
