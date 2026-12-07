@@ -1,6 +1,6 @@
 {
-    "version":  "1.1.13",
-    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.13.exe",
-    "sha256":  "1250d1e02afbace1cd8f936bedb6d843ef8bd55963305d43c0f6a619d66ac742",
-    "changelog":  "Suche wieder wie in 1.1.9: Ergebnisse erscheinen und verschwinden sofort, ohne Höhen-Animation. Das größere Lösch-Icon bleibt."
+    "version":  "1.1.14",
+    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.14.exe",
+    "sha256":  "818454f4b6e39c2e0944747d9e9807db29597e82a275c99f2d18d0a4169fee96",
+    "changelog":  "Das Lösch-X im Suchfeld ist jetzt ein eigener 34-px-Button mit 20-px-Icon und rundem Hover - deutlich größer als der eingebaute Qt-Button."
 }
