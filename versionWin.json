@@ -1,6 +1,6 @@
 {
-    "version":  "1.1.15",
-    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.15.exe",
-    "sha256":  "65bebf4925b238b84d965fef6d8198c71c75d0fb4604b3f99e5b5c867ee43b0e",
-    "changelog":  "Beim Löschen der Suche ruckelt die Seite nicht mehr: Ergebnis-Karten werden erst nach dem Neuzeichnen freigegeben und die Ansicht gleitet sanft zurück zum Suchfeld."
+    "version":  "1.1.16",
+    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.16.exe",
+    "sha256":  "0fd1b6090f78cad2afb0230fd757b4271fb632de2a83d2864de8cabb17cbcae6",
+    "changelog":  "Folgen-Auswahl im Glassmorphism-Look: weichgezeichneter Hintergrund wie im Einstellungs-Panel, dazu transluzente Karten, Buttons und Scrollbar."
 }
