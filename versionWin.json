@@ -1,6 +1,6 @@
 {
-    "version":  "1.1.12",
-    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.12.exe",
-    "sha256":  "6fa0ce80fed2d0cc9fcfc561e9882ac179b5c45818b17ae790708912d4fd5143",
-    "changelog":  "Update-Prüfung umgeht jetzt den 10-Minuten-Cache der Seite, damit eine frisch veröffentlichte Version sofort beim nächsten Start erkannt wird."
+    "version":  "1.1.13",
+    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.13.exe",
+    "sha256":  "1250d1e02afbace1cd8f936bedb6d843ef8bd55963305d43c0f6a619d66ac742",
+    "changelog":  "Suche wieder wie in 1.1.9: Ergebnisse erscheinen und verschwinden sofort, ohne Höhen-Animation. Das größere Lösch-Icon bleibt."
 }
