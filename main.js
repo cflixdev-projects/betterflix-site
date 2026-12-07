@@ -69,6 +69,103 @@ if (
   tiltWrap.addEventListener("pointerleave", reset);
 }
 
+// Pinned hero scroll-through ------------------------------------------------
+// While the page scrolls, the screenshot frame stays put and the tall capture
+// inside it glides to its last visible row; only then does the page move on.
+// The region gets exactly the height it needs, so the pin ends where the
+// image ends. Only active on wide screens without reduced motion.
+const pinRegion = document.getElementById("mockRegion");
+const pinSticky = document.getElementById("mockWrap");
+const pinViewport = document.getElementById("shotScroll");
+const pinTarget = pinViewport?.querySelector("img");
+const wideScreen = matchMedia("(min-width: 1041px)");
+let pinTravel = 0;
+let pinStickyTop = 0;
+let pinActive = false;
+let pinQueued = false;
+
+const measurePin = () => {
+  pinActive = Boolean(pinRegion && pinSticky && pinViewport && pinTarget) &&
+              wideScreen.matches && !reducedMotion.matches;
+  if (!pinActive) {
+    pinTravel = 0;
+    pinRegion?.style.removeProperty("height");
+    pinTarget?.style.removeProperty("--sy");
+    return;
+  }
+  pinTravel = Math.max(0, pinTarget.offsetHeight - pinViewport.offsetHeight);
+  pinStickyTop = parseFloat(getComputedStyle(pinSticky).top) || 0;
+  pinRegion.style.height = pinTravel > 0
+    ? `${pinSticky.offsetHeight + pinTravel}px`
+    : "";
+};
+
+const applyPin = () => {
+  pinQueued = false;
+  if (!pinActive || !pinTravel) return;
+  const y = window.scrollY;
+  const top = pinRegion.getBoundingClientRect().top + y;
+  const p = Math.min(1, Math.max(0, (y - (top - pinStickyTop)) / pinTravel));
+  pinTarget.style.setProperty("--sy", (-p * pinTravel).toFixed(2) + "px");
+};
+
+const queuePin = () => {
+  if (pinQueued) return;
+  pinQueued = true;
+  requestAnimationFrame(applyPin);
+};
+
+if (pinRegion && pinSticky && pinViewport && pinTarget) {
+  measurePin();
+  applyPin();
+  window.addEventListener("scroll", queuePin, { passive: true });
+  window.addEventListener("resize", () => { measurePin(); queuePin(); });
+  window.addEventListener("load", () => { measurePin(); queuePin(); });
+  pinTarget.addEventListener("load", () => { measurePin(); queuePin(); });
+  document.fonts?.ready.then(() => { measurePin(); queuePin(); });
+  wideScreen.addEventListener("change", () => { measurePin(); queuePin(); });
+  reducedMotion.addEventListener("change", () => { measurePin(); queuePin(); });
+  if ("ResizeObserver" in window) {
+    // Fonts, breakpoints and scrollbar changes all resize the sticky frame.
+    new ResizeObserver(() => { measurePin(); queuePin(); }).observe(pinSticky);
+  }
+}
+
+// Reading progress + pointer spotlight --------------------------------------
+const progress = document.querySelector(".scroll-progress");
+const hero = document.querySelector(".hero");
+let chromeQueued = false;
+
+const applyChrome = () => {
+  chromeQueued = false;
+  if (progress) {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.setProperty("--progress", max > 0 ? (window.scrollY / max).toFixed(4) : "0");
+  }
+};
+
+const queueChrome = () => {
+  if (chromeQueued) return;
+  chromeQueued = true;
+  requestAnimationFrame(applyChrome);
+};
+
+applyChrome();
+window.addEventListener("scroll", queueChrome, { passive: true });
+window.addEventListener("resize", queueChrome);
+
+if (hero && finePointer.matches && !reducedMotion.matches) {
+  hero.addEventListener("pointermove", (event) => {
+    const rect = hero.getBoundingClientRect();
+    hero.style.setProperty("--mx", (((event.clientX - rect.left) / rect.width) * 100).toFixed(1) + "%");
+    hero.style.setProperty("--my", (((event.clientY - rect.top) / rect.height) * 100).toFixed(1) + "%");
+  });
+  hero.addEventListener("pointerleave", () => {
+    hero.style.removeProperty("--mx");
+    hero.style.removeProperty("--my");
+  });
+}
+
 // Copy checksum buttons (there is one per download).
 document.querySelectorAll(".sha-copy").forEach((btn) => {
   const row = btn.closest(".sha");

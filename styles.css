@@ -90,6 +90,25 @@ button { font: inherit; color: inherit; }
 
 /* --- atmosphere ------------------------------------------------- */
 
+/* A hairline read-through of how far the page has come. */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 2px;
+  z-index: 40;
+  pointer-events: none;
+  background: transparent;
+}
+.scroll-progress span {
+  display: block;
+  height: 100%;
+  transform: scaleX(var(--progress, 0));
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, rgba(138, 138, 255, 0.15), var(--accent) 55%, #d7d7ff);
+  box-shadow: 0 0 12px rgba(138, 138, 255, 0.55);
+  will-change: transform;
+}
+
 .grain {
   position: fixed;
   inset: 0;
@@ -306,7 +325,40 @@ p { margin: 0; }
 
 /* --- hero ------------------------------------------------------- */
 
-.hero { padding: 84px 0 54px; }
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding: 84px 0 54px;
+}
+/* A slow aurora and a pointer-following spotlight give the top of the page
+   depth without adding another image to download. */
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -180px -12% auto;
+  height: 760px;
+  background:
+    radial-gradient(46% 56% at 30% 42%, rgba(126, 116, 255, 0.19), transparent 70%),
+    radial-gradient(38% 50% at 76% 28%, rgba(82, 196, 255, 0.08), transparent 70%),
+    radial-gradient(34% 42% at 58% 70%, rgba(196, 104, 255, 0.07), transparent 72%);
+  filter: blur(14px);
+  animation: aurora 18s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(340px circle at var(--mx, 72%) var(--my, 38%),
+              rgba(150, 145, 255, 0.1), transparent 72%);
+  pointer-events: none;
+}
+@keyframes aurora {
+  0% { transform: translate3d(-2%, 0, 0) scale(1); }
+  100% { transform: translate3d(3%, 2%, 0) scale(1.08); }
+}
 .hero-grid {
   display: grid;
   grid-template-columns: 0.92fr 1.08fr;
@@ -362,8 +414,7 @@ p { margin: 0; }
   background: #0b0b12;
   box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   overflow: hidden;
-  transform: perspective(1400px) translateY(var(--scy, 0px))
-             rotateX(calc(var(--rx, -1.2deg) + var(--srx, 0deg)))
+  transform: perspective(1400px) rotateX(calc(var(--rx, -1.2deg) + var(--srx, 0deg)))
              rotateY(var(--ry, -3deg));
   transform-style: preserve-3d;
   transform-origin: 50% 50%;
@@ -374,6 +425,7 @@ p { margin: 0; }
   position: static;
   overflow: visible;
 }
+.shot-scroll picture { display: block; }
 .shot-scroll img {
   width: 100%;
   max-width: 100%;
@@ -392,6 +444,27 @@ p { margin: 0; }
 /* Pinned hero: while the visitor scrolls, the app screenshot stays put and the
    catalogue inside it glides to the last row; only then does the page move on.
    main.js measures the image and gives the region exactly the needed height. */
+@media (min-width: 1041px) and (prefers-reduced-motion: no-preference) {
+  .js .hero-grid { align-items: start; }
+  .js .hero-copy {
+    position: sticky;
+    top: 118px;
+  }
+  .js .mock-wrap {
+    position: sticky;
+    top: 92px;
+  }
+  .js .shot-frame { aspect-ratio: 16 / 9; }
+  .js .shot-scroll {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .js .shot-scroll img {
+    transform: translate3d(0, var(--sy, 0px), 0);
+    will-change: transform;
+  }
+}
 .mock-wrap:hover .shot-frame {
   box-shadow: 0 30px 70px -36px rgba(0, 0, 0, 0.92);
 }
@@ -464,6 +537,21 @@ p { margin: 0; }
   animation: marquee 64s linear infinite;
 }
 .poster-wall:hover .poster-track { animation-play-state: paused; }
+
+/* A second, slower row moving the other way: the wall reads as a shelf rather
+   than one ribbon, and the two directions keep it from feeling mechanical. */
+.poster-wall--rev { margin-top: -14px; padding-bottom: 6px; }
+.poster-wall--rev .poster-track {
+  animation-direction: reverse;
+  animation-duration: 86s;
+}
+.poster-wall--rev .poster {
+  width: 148px;
+  height: 213px;
+  opacity: 0.62;
+  filter: saturate(0.85);
+  border-radius: 12px;
+}
 .poster {
   width: 172px;
   height: 248px;
@@ -473,7 +561,7 @@ p { margin: 0; }
   border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: #101019;
-  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.95);
+  box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.8), 0 2px 6px rgba(0, 0, 0, 0.28);
 }
 @keyframes marquee {
   from { transform: translateX(0); }
@@ -534,8 +622,26 @@ p { margin: 0; }
 
 .section { padding: 112px 0; }
 .section-head {
+  position: relative;
   max-width: 42rem;
   margin-bottom: 48px;
+}
+/* Oversized ghost numeral behind each section heading. */
+.section-head[data-num]::before {
+  content: attr(data-num);
+  position: absolute;
+  z-index: -1;
+  left: -12px;
+  top: -0.46em;
+  font-family: "Poppins", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: clamp(5rem, 9vw, 8.4rem);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: rgba(255, 255, 255, 0.022);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.055);
+  pointer-events: none;
+  user-select: none;
 }
 .section-head h2 { margin-top: 16px; }
 .section-head p {
@@ -759,11 +865,16 @@ kbd {
   flex-direction: column;
 }
 .dl-main {
-  border-color: rgba(138, 138, 255, 0.28);
+  border-color: transparent;
   background:
-    radial-gradient(100% 80% at 100% 0%, rgba(138, 138, 255, 0.12), transparent 56%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.008));
-  box-shadow: 0 22px 60px -46px rgba(138, 138, 255, 0.32);
+    radial-gradient(100% 80% at 100% 0%, rgba(138, 138, 255, 0.14), transparent 56%) padding-box,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.008)) padding-box,
+    linear-gradient(140deg,
+      rgba(168, 168, 255, 0.75),
+      rgba(122, 112, 255, 0.22) 36%,
+      rgba(255, 255, 255, 0.12) 62%,
+      rgba(122, 112, 255, 0.5)) border-box;
+  box-shadow: 0 28px 70px -46px rgba(138, 138, 255, 0.5);
 }
 .dl-card-head {
   display: flex;
@@ -970,6 +1081,8 @@ kbd {
 /* --- closing ---------------------------------------------------- */
 
 .closing {
+  position: relative;
+  overflow: hidden;
   margin-bottom: 96px;
   padding: 54px 32px;
   text-align: center;
@@ -981,6 +1094,24 @@ kbd {
   display: grid;
   justify-items: center;
 }
+/* Oversized wordmark sunk into the card, clipped at the edges. */
+.closing-mark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: "Poppins", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: clamp(5rem, 15vw, 12rem);
+  letter-spacing: -0.05em;
+  line-height: 1;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.025);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+  user-select: none;
+}
+.closing > *:not(.closing-mark) { position: relative; z-index: 1; }
 .closing img {
   width: 48px;
   height: 48px;
@@ -1042,6 +1173,8 @@ kbd {
   html { scroll-behavior: auto; }
   .js .reveal.in { animation: none; }
   .icon-chip { animation: none; }
+  .hero::before { animation: none; }
+  .hero::after { display: none; }
   .poster-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
   .shot-frame, .mock-wrap:hover .shot-frame { transform: none; transition: none; }
   .shot-scroll img { transform: none; }

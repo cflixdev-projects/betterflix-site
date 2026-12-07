@@ -1,6 +1,6 @@
 {
-    "version": "1.1.7",
-    "download_url": "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.7.exe",
-    "sha256": "922f75b966daf6db903f948fa14e3b5914747701e14082578b828e38b17deecb",
-    "changelog": "Weichere Textschatten, größere Schrift und klarere Glas-Labels."
+    "version":  "1.1.8",
+    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.8.exe",
+    "sha256":  "a76da3c76a0c790f27ce7cecc3fcc96a2d8ed6d6ab4cc6851d7a3ec322e02ba4",
+    "changelog":  "Mehr Platz unter den Genre-Reihen, damit die Sterne beim Hover sichtbar bleiben. Matte schwarze Titelleiste und weichere Poster-Schatten."
 }
