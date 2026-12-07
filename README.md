@@ -14,12 +14,13 @@ Static one-page site for the BetterFlix Windows client.
    `builds.json` as active, deprecating the previous one:
 
    ```powershell
-   .\release.ps1 -Version 1.1.6 -Changelog "Blur backdrop, glass UI, Poppins" `
-                 -Installer .\downloads\BetterFlix-Setup-1.1.6.exe
+   .\release.ps1 -Version 1.1.7 -Changelog "Softer shadows, larger type" `
+                 -Installer .\downloads\BetterFlix-Setup-1.1.7.exe
    ```
 
-3. Update the version strings/links in `index.html`.
-4. `git add -A; git commit -m "Release 1.1.6"; git push`
+3. Update the version strings, download links, installer SHA-256 and file sizes
+   in `index.html` (hero, stats, download section and the JSON-LD block).
+4. `git add -A; git commit -m "Release 1.1.7"; git push`
 
 The `changelog` field in `versionWin.json` is what the EXE shows in its update
 dialog - keep it short and user-facing. `builds.json` controls the admin panel

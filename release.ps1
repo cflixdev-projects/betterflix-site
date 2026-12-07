@@ -27,14 +27,16 @@ $manifest = [ordered]@{
     sha256       = $sha.ToLower()
     changelog    = $Changelog
 }
-$manifest | ConvertTo-Json | Set-Content versionWin.json -Encoding utf8
+$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+$manifestJson = $manifest | ConvertTo-Json
+[System.IO.File]::WriteAllText((Join-Path $PSScriptRoot "versionWin.json"), $manifestJson, $utf8NoBom)
 
 # builds.json: registry for the admin panel and the blocking/deprecation logic.
 $registry = Get-Content builds.json -Raw | ConvertFrom-Json
 foreach ($build in $registry.builds) {
     if ($build.platform -eq "windows" -and $build.status -eq "active") {
         $build.status = "deprecated"
-        $build.message = "Neue Version verf\u00fcgbar ($Version). Bitte aktualisieren."
+        $build.message = "Neue Version verf" + [char]0x00FC + "gbar ($Version). Bitte aktualisieren."
     }
 }
 $newBuild = [ordered]@{
@@ -50,7 +52,8 @@ $newBuild = [ordered]@{
 }
 $registry.builds = @($newBuild) + @($registry.builds)
 $registry.updated = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
-$registry | ConvertTo-Json -Depth 12 | Set-Content builds.json -Encoding utf8
+$registryJson = $registry | ConvertTo-Json -Depth 12
+[System.IO.File]::WriteAllText((Join-Path $PSScriptRoot "builds.json"), $registryJson, $utf8NoBom)
 
 Write-Host "Updated versionWin.json and builds.json for $Version ($versionCode)."
 Write-Host "Installer: $fileName"
