@@ -1,6 +1,6 @@
 {
-    "version":  "1.1.14",
-    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.14.exe",
-    "sha256":  "818454f4b6e39c2e0944747d9e9807db29597e82a275c99f2d18d0a4169fee96",
-    "changelog":  "Das Lösch-X im Suchfeld ist jetzt ein eigener 34-px-Button mit 20-px-Icon und rundem Hover - deutlich größer als der eingebaute Qt-Button."
+    "version":  "1.1.15",
+    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.15.exe",
+    "sha256":  "65bebf4925b238b84d965fef6d8198c71c75d0fb4604b3f99e5b5c867ee43b0e",
+    "changelog":  "Beim Löschen der Suche ruckelt die Seite nicht mehr: Ergebnis-Karten werden erst nach dem Neuzeichnen freigegeben und die Ansicht gleitet sanft zurück zum Suchfeld."
 }
