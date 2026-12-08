@@ -1,6 +1,6 @@
 {
-    "version":  "1.1.17",
-    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.17.exe",
-    "sha256":  "1e84cda8f5aa57a78ecb72af447fe168936e47328fa16311631e40b5f8a1fa85",
-    "changelog":  "Glas-Fehlerdialoge, neue Sprachwahl (Deutsch zuerst oder nur Englisch/CineSrc) und CineSrc-Fallback, wenn FilmPalast 404 liefert oder keinen Stream hat."
+    "version":  "1.1.19",
+    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.19.exe",
+    "sha256":  "0993feb86a3c8da26cfabbc0abd1b3c0a89da9e023b4b5e9756dbebea3e1b52f",
+    "changelog":  "Update-Dialoge im Glas-Look und keine toten Stream-Hosts mehr: 404-Seiten von voe \u0026 Co. werden übersprungen, notfalls CineSrc."
 }
