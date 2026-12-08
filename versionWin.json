@@ -1,6 +1,6 @@
 {
-    "version":  "1.1.16",
-    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.16.exe",
-    "sha256":  "0fd1b6090f78cad2afb0230fd757b4271fb632de2a83d2864de8cabb17cbcae6",
-    "changelog":  "Folgen-Auswahl im Glassmorphism-Look: weichgezeichneter Hintergrund wie im Einstellungs-Panel, dazu transluzente Karten, Buttons und Scrollbar."
+    "version":  "1.1.17",
+    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.17.exe",
+    "sha256":  "1e84cda8f5aa57a78ecb72af447fe168936e47328fa16311631e40b5f8a1fa85",
+    "changelog":  "Glas-Fehlerdialoge, neue Sprachwahl (Deutsch zuerst oder nur Englisch/CineSrc) und CineSrc-Fallback, wenn FilmPalast 404 liefert oder keinen Stream hat."
 }
