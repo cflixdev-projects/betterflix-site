@@ -1,6 +1,6 @@
 {
-    "version":  "1.1.19",
-    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.19.exe",
-    "sha256":  "0993feb86a3c8da26cfabbc0abd1b3c0a89da9e023b4b5e9756dbebea3e1b52f",
-    "changelog":  "Update-Dialoge im Glas-Look und keine toten Stream-Hosts mehr: 404-Seiten von voe \u0026 Co. werden übersprungen, notfalls CineSrc."
+    "version":  "1.1.20",
+    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.20.exe",
+    "sha256":  "d06437a9feca778bc188ad3ac4fe51610e8fae01660492106e68177254aeafc5",
+    "changelog":  "Update-, Fehler- und Bestätigungsdialoge neu als Glas-Karte: kein überlappender Titel mehr, runde Flächen, ganze Karte verschiebbar, Aktionen farblich klar getrennt."
 }
