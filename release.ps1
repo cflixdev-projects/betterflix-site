@@ -32,7 +32,9 @@ $manifestJson = $manifest | ConvertTo-Json
 [System.IO.File]::WriteAllText((Join-Path $PSScriptRoot "versionWin.json"), $manifestJson, $utf8NoBom)
 
 # builds.json: registry for the admin panel and the blocking/deprecation logic.
-$registry = Get-Content builds.json -Raw | ConvertFrom-Json
+# Read it as UTF-8 explicitly: Windows PowerShell 5.1 defaults to the ANSI
+# codepage and would turn "ü" into mojibake, which then piled up on every run.
+$registry = Get-Content builds.json -Raw -Encoding UTF8 | ConvertFrom-Json
 foreach ($build in $registry.builds) {
     if ($build.platform -eq "windows" -and $build.status -eq "active") {
         $build.status = "deprecated"
