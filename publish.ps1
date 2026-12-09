@@ -55,7 +55,39 @@ if (-not $shaMatch.Success) { Fail "Could not read the current SHA-256 from inde
 $oldSha = $shaMatch.Groups[1].Value.ToUpperInvariant()
 
 if ($oldVersion -eq $Version) {
-    Fail "index.html already says $Version - nothing to bump"
+    # A previous run may have prepared this release and only failed at push.
+    # If index.html, the manifest and the installer all match, finish the push
+    # (or report success) instead of failing the whole release.
+    $manifestVersion = ""
+    $manifestPath = Join-Path $root "versionWin.json"
+    if (Test-Path $manifestPath) {
+        try {
+            $manifestVersion = (Get-Content $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json).version
+        } catch { }
+    }
+    $preparedInstaller = Join-Path $root "downloads\BetterFlix-Setup-$Version.exe"
+    $prepared = $false
+    if ($manifestVersion -eq $Version -and (Test-Path $preparedInstaller)) {
+        $preparedSha = (Get-FileHash $preparedInstaller -Algorithm SHA256).Hash
+        $prepared = ($preparedSha -eq $oldSha)
+    }
+    if ($prepared) {
+        Write-Host "Release $Version is already prepared - checking the push."
+        if ($NoPush) {
+            Write-Host "NoPush set - nothing to do."
+            exit 0
+        }
+        Push-Location $root
+        try {
+            git push
+            if ($LASTEXITCODE -ne 0) { Fail "git push failed" }
+        } finally {
+            Pop-Location
+        }
+        Write-Host "Site is up to date."
+        exit 0
+    }
+    Fail "index.html already says $Version, but the manifest or installer does not match - fix the site repo first"
 }
 
 $newSha = (Get-FileHash $installerPath -Algorithm SHA256).Hash
@@ -110,11 +142,13 @@ if (-not [regex]::IsMatch($html, $logPattern)) {
     Fail "RELEASE-LOG markers are missing in index.html"
 }
 $token = "__BF_RELEASE_LOG_BLOCK__"
-$html = [regex]::Replace($html, $logPattern, "`$1`n$token`n`$3")
+$html = [regex]::Replace($html, $logPattern, "`$1`n$token`n    `$3")
 $html = $html.Replace($token, $block)
 
 # --- version, SHA and every download link -----------------------------------
-$versionPattern = '(?<![\d.])' + [regex]::Escape($oldVersion) + '(?![\d.])'
+# Only skip real neighbours (11.1.25 or 1.1.250). A following dot is fine and
+# must match, otherwise links to "...-1.1.25.exe" would never be updated.
+$versionPattern = '(?<!\d)' + [regex]::Escape($oldVersion) + '(?!\d)'
 $html = [regex]::Replace($html, $versionPattern, $Version)
 $html = [regex]::Replace($html, '(?<=<code class="sha-value">)[0-9A-Fa-f]{64}(?=</code>)', $newSha)
 
@@ -176,7 +210,9 @@ Write-Host "index.html: $oldVersion -> $Version, SHA updated"
 Push-Location $root
 try {
     & (Join-Path $root "release.ps1") -Version $Version -Changelog $Summary -Installer $installerDest
-    if ($LASTEXITCODE -ne 0) { Fail "release.ps1 failed" }
+    # $LASTEXITCODE is $null for a plain PowerShell script call, and
+    # "$null -ne 0" is true in PowerShell - only fail on a real exit code.
+    if ($null -ne $LASTEXITCODE -and $LASTEXITCODE -ne 0) { Fail "release.ps1 failed" }
 } finally {
     Pop-Location
 }
