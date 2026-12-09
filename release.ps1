@@ -18,7 +18,10 @@ $installerPath = (Resolve-Path $Installer).Path
 $fileName = Split-Path $installerPath -Leaf
 $sha = (Get-FileHash $installerPath -Algorithm SHA256).Hash
 $url = "https://cflixdev-projects.github.io/betterflix-site/downloads/$fileName"
-$versionCode = [int](($Version -replace '\.', '') + '00')
+# Fixed-width code, matching the EXE build: 1.1.25 -> 1012500, 1.2.0 -> 1020000.
+# The old "strip the dots" trick made 1.2.0 smaller than 1.1.25.
+$versionParts = $Version -split '\.'
+$versionCode = [int]$versionParts[0] * 1000000 + [int]$versionParts[1] * 10000 + [int]$versionParts[2] * 100
 
 # versionWin.json: this is what the EXE updater reads, including the popup text.
 $manifest = [ordered]@{

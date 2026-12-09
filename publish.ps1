@@ -239,6 +239,19 @@ try {
     Pop-Location
 }
 
+# --- keep downloads/ small ---------------------------------------------------
+# Only the newest five versions of each platform stay in the repo. Older
+# installers, portable archives and APKs move to GitHub Releases. This runs
+# after the release commit, so a failed upload never blocks the release.
+if (-not $NoPush) {
+    Write-Host ""
+    Write-Host "Archiving old downloads to GitHub Releases ..."
+    & (Join-Path $root "archive-downloads.ps1") -Keep 5 -Apply -Prune
+    if ($null -ne $LASTEXITCODE -and $LASTEXITCODE -ne 0) {
+        Write-Host "WARN: archiving old downloads failed - the release itself is live." -ForegroundColor Yellow
+    }
+}
+
 $sizeMb = [math]::Round((Get-Item $installerDest).Length / 1MB, 1)
 Write-Host ""
 Write-Host "Done: BetterFlix $Version ($sizeMb MB)"
