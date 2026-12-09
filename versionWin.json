@@ -1,6 +1,6 @@
 {
-    "version":  "1.1.24",
-    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.24.exe",
-    "sha256":  "74d8a4dbc370c515ac88e372b6fa205e6324574dce8aee7b466146dae588fc4f",
-    "changelog":  "Download-Fortschritt als eigenes Glas-Panel mit sauberem Layout (kein überlappender Text) und Glas-Karten bleiben immer frostig, auch außerhalb des Fensters."
+    "version":  "1.1.25",
+    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.25.exe",
+    "sha256":  "3307cfd9d5cceb025af9d7ab947e7fd39ec864125b9a11cede883ceb095af233",
+    "changelog":  "Glas-Dialoge decken jetzt die ganze Karte: DPR-Normalisierung behebt den transparenten rechten Rand bei 125%-Windows-Skalierung."
 }
