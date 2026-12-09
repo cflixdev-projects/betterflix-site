@@ -1,6 +1,6 @@
 {
-    "version":  "1.1.21",
-    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.21.exe",
-    "sha256":  "5622c9fea9f4fb33ce4b8ee941940708435be774db31c18638ce447debed2556",
-    "changelog":  "Konto-Dialog im Glas-Look, sauberer Tastatur-Fokus (folgt der runden Form statt eckiger Qt-Outline) und ein Test-Fehlerdialog in den Einstellungen."
+    "version":  "1.1.22",
+    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.22.exe",
+    "sha256":  "ae55bc1b33fc4d713bdc86e9b0278fcf29bb6044412a25a302ff22f9b531990b",
+    "changelog":  "Konto-Karte im Glas-Look, Update-Fortschritt größer mit mehr Abstand und der Update-Text auf einer runden Fläche mit Padding."
 }
