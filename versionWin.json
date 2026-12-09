@@ -1,6 +1,6 @@
 {
-    "version":  "1.1.23",
-    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.23.exe",
-    "sha256":  "67e900e12b2e36c6eaf0ff20cdc2941d4d40446b06cc02ab480eec0090f2b3bb",
-    "changelog":  "Keine transparente Ecke mehr: wenn eine Glas-Karte über den Fensterrand gezogen wird, dehnt sich der Frosted-Hintergrund über die ganze Karte."
+    "version":  "1.1.24",
+    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.24.exe",
+    "sha256":  "74d8a4dbc370c515ac88e372b6fa205e6324574dce8aee7b466146dae588fc4f",
+    "changelog":  "Download-Fortschritt als eigenes Glas-Panel mit sauberem Layout (kein überlappender Text) und Glas-Karten bleiben immer frostig, auch außerhalb des Fensters."
 }
