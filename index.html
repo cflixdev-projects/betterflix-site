@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/favicon.ico?v=1.2.0" sizes="any">
 <link rel="icon" type="image/png" href="assets/icon.png?v=1.2.0">
 <link rel="apple-touch-icon" href="assets/icon.png?v=1.2.0">
-<link rel="stylesheet" href="styles.css?v=1.5.4">
+<link rel="stylesheet" href="styles.css?v=1.5.5">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BetterFlix">
@@ -96,14 +96,18 @@
         <div class="mock-wrap" id="mockWrap">
           <div class="mock-glow"></div>
           <figure class="shot-frame" id="tiltCard">
-            <div class="shot-scroll" id="shotScroll">
+            <div class="shot-scroll" id="shotScroll" tabindex="0" role="region" aria-label="BetterFlix app screenshot">
               <picture>
-                <source media="(min-width: 1041px)" srcset="assets/app-windows-1.1.25-tall.jpg?v=1.1.25">
-                <img src="assets/app-windows-1.1.25.jpg?v=1.1.25" alt="The current BetterFlix desktop app: glass now-watching card, blurred poster backdrop and genre rows" width="1000" height="779" fetchpriority="high">
+                <source srcset="assets/app-windows-1.1.25-tall.jpg?v=1.1.25">
+                <img src="assets/app-windows-1.1.25-tall.jpg?v=1.1.25" alt="The current BetterFlix desktop app: glass now-watching card, blurred poster backdrop and genre rows" width="1000" height="2439" fetchpriority="high">
               </picture>
             </div>
+            <div class="shot-fade" aria-hidden="true"></div>
           </figure>
-          <div class="tilt-hint">scroll to explore · move to tilt</div>
+          <div class="tilt-hint">
+            <span class="hint-fine">scroll to explore · move to tilt</span>
+            <span class="hint-touch">scroll the screenshot to explore</span>
+          </div>
           <div class="icon-chip"><img src="assets/icon.png?v=1.2.0" alt="" width="64" height="64"></div>
         </div>
       </div>
@@ -414,7 +418,7 @@
   </div>
 </footer>
 
-<script src="main.js?v=1.5.0"></script>
+<script src="main.js?v=1.5.1"></script>
 </body>
 </html>
 

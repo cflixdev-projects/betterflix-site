@@ -131,6 +131,25 @@ if (pinRegion && pinSticky && pinViewport && pinTarget) {
   }
 }
 
+// Mobile hero screenshot -----------------------------------------------------
+// On phones and tablets the tall capture is a swipeable scroll area. The
+// bottom fade hides once the visitor has reached the last row.
+const shotScroller = document.getElementById("shotScroll");
+const shotFrame = shotScroller?.closest(".shot-frame");
+if (shotScroller && shotFrame) {
+  const syncShotFade = () => {
+    const atEnd =
+      shotScroller.scrollTop + shotScroller.clientHeight >=
+      shotScroller.scrollHeight - 8;
+    shotFrame.classList.toggle("is-end", atEnd);
+  };
+  shotScroller.addEventListener("scroll", syncShotFade, { passive: true });
+  window.addEventListener("resize", syncShotFade);
+  window.addEventListener("load", syncShotFade);
+  shotScroller.querySelector("img")?.addEventListener("load", syncShotFade);
+  syncShotFade();
+}
+
 // Reading progress + pointer spotlight --------------------------------------
 const progress = document.querySelector(".scroll-progress");
 let chromeQueued = false;

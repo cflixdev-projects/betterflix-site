@@ -111,14 +111,19 @@ button { font: inherit; color: inherit; }
 }
 
 /* The pointer spotlight follows the cursor across the whole page, under the
-   content, so every section gets the same soft light. */
+   content, so every section gets the same soft light. The alpha eases out in
+   several steps over a wide radius - a two-stop gradient leaves a faint ring
+   at the circle edge on dark screens. */
 .spotlight {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: radial-gradient(360px circle at var(--mx, 72%) var(--my, 38%),
-              rgba(150, 145, 255, 0.10), transparent 72%);
+  background: radial-gradient(560px circle at var(--mx, 72%) var(--my, 38%),
+              rgba(150, 145, 255, 0.075),
+              rgba(150, 145, 255, 0.045) 42%,
+              rgba(140, 135, 255, 0.015) 72%,
+              transparent 100%);
 }
 
 .grain {
@@ -441,6 +446,20 @@ p { margin: 0; }
   border-radius: inherit;
   background: linear-gradient(200deg, rgba(255, 255, 255, 0.1), transparent 30%);
 }
+/* Bottom fade that hints there is more screenshot to scroll. Only shown on
+   touch layouts; main.js adds .is-end when the last row is reached. */
+.shot-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 76px;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: linear-gradient(to top, rgba(11, 11, 18, 0.94), rgba(11, 11, 18, 0));
+}
 
 /* Pinned hero: while the visitor scrolls, the app screenshot stays put and the
    catalogue inside it glides to the last row; only then does the page move on.
@@ -466,6 +485,35 @@ p { margin: 0; }
     will-change: transform;
   }
 }
+/* Phones and tablets: the tall app capture becomes a swipeable frame. The
+   image keeps its full height inside a 5:6 window, so a finger (or wheel)
+   moves through the catalogue instead of showing one static crop. */
+@media (max-width: 1040px) {
+  .shot-frame {
+    aspect-ratio: 5 / 6;
+    max-height: min(70vh, 560px);
+  }
+  .shot-scroll {
+    position: absolute;
+    inset: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    scrollbar-width: none;
+  }
+  .shot-scroll::-webkit-scrollbar { display: none; }
+  .shot-scroll img {
+    width: 100%;
+    max-width: none;
+    height: auto;
+  }
+  .shot-scroll:focus-visible {
+    outline: 2px solid var(--accent-2);
+    outline-offset: -2px;
+  }
+  .shot-frame:not(.is-end) .shot-fade { opacity: 1; }
+}
 .mock-wrap:hover .shot-frame {
   box-shadow: 0 30px 70px -36px rgba(0, 0, 0, 0.92);
 }
@@ -478,6 +526,11 @@ p { margin: 0; }
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted-2);
+}
+.tilt-hint .hint-touch { display: none; }
+@media (max-width: 1040px) {
+  .tilt-hint .hint-fine { display: none; }
+  .tilt-hint .hint-touch { display: inline; }
 }
 
 .icon-chip {
@@ -1172,6 +1225,51 @@ kbd {
   color: var(--muted-2);
 }
 
+/* --- touch feedback --------------------------------------------- */
+/* Devices without hover keep no sticky hover state after a tap. */
+@media (hover: none) {
+  .btn:hover { transform: none; }
+  .nav-links a:hover, .footer-links a:hover {
+    background: transparent;
+    color: var(--muted);
+  }
+  .faq summary:hover { color: inherit; }
+}
+
+/* Any coarse pointer - phones, tablets and touch laptops - replaces the
+   browser's translucent blue tap flash with a quick, deliberate press. */
+@media (any-pointer: coarse) {
+  a, button, summary { -webkit-tap-highlight-color: transparent; }
+
+  .btn { transition-duration: 0.12s; }
+  .btn:active { transform: scale(0.955); }
+  .btn-primary:active {
+    background: linear-gradient(180deg, #a6a6fe, #8a8aff);
+    box-shadow: inset 0 2px 12px rgba(10, 10, 18, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+  .btn-ghost:active, .btn-quiet:active {
+    background: rgba(138, 138, 255, 0.18);
+    border-color: rgba(138, 138, 255, 0.5);
+  }
+
+  .nav-links a:active, .footer-links a:active {
+    background: rgba(138, 138, 255, 0.18);
+    color: var(--text);
+  }
+  .faq summary:active { color: var(--accent-2); }
+
+  .brand:active, .footer-brand:active, .ul-version:active { opacity: 0.65; }
+  .nav-toggle:active {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+  .dl-foot a:active { border-bottom-color: var(--accent-2); color: #e2e2ff; }
+}
+
+/* Remove the 300 ms double-tap zoom delay on controls; pinch zoom still works. */
+a, button, summary { touch-action: manipulation; }
+
 /* --- reveal / motion -------------------------------------------- */
 
 .js .reveal.in {
@@ -1246,7 +1344,7 @@ kbd {
   .closing { margin-bottom: 70px; padding: 44px 22px; }
   .footer-grid { flex-direction: column; align-items: flex-start; }
   .shot-frame { transform: none; }
-  .tilt-hint { display: none; }
+  .tilt-hint { font-size: 0.62rem; letter-spacing: 0.12em; }
   .icon-chip { right: -6px; top: -16px; width: 62px; height: 62px; }
   .icon-chip img { border-radius: 13px; }
   .portable .btn { flex: 1 1 auto; justify-content: center; }
