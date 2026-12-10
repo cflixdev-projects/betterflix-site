@@ -268,18 +268,21 @@ p { margin: 0; }
    Windows 11 hover reveal. main.js writes --px/--py; the pseudo-element sits
    between each surface and its content (z-index: -1), so text stays crisp. */
 @media (hover: hover) {
-  .btn, .feature, .dl-card, .portable, .closing, .ul-list,
-  .nav-toggle, .nav-links a, .footer-links a {
-    --reveal-size: 160px;
+  .btn, .nav-toggle, .nav-links a, .footer-links a,
+  .feature, .dl-card, .portable, .closing, .ul-list,
+  .stat, .sha, .sync-note, .faq-item {
+    --reveal-size: 130px;
     position: relative;
     isolation: isolate;
   }
-  .feature, .dl-card, .portable, .closing, .ul-list {
-    --reveal-size: 250px;
+  .feature, .dl-card, .portable, .closing, .ul-list,
+  .stat, .sha, .sync-note, .faq-item {
+    --reveal-size: 200px;
   }
-  .btn::before, .feature::before, .dl-card::before, .portable::before,
-  .closing::before, .ul-list::before, .nav-toggle::before,
-  .nav-links a::before, .footer-links a::before {
+  .btn::before, .nav-toggle::before, .nav-links a::before,
+  .footer-links a::before, .feature::before, .dl-card::before,
+  .portable::before, .closing::before, .ul-list::before, .stat::before,
+  .sha::before, .sync-note::before, .faq-item::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -289,12 +292,13 @@ p { margin: 0; }
     opacity: 0;
     transition: opacity 0.3s ease;
     background: radial-gradient(var(--reveal-size) circle at var(--px, 50%) var(--py, 50%),
-                rgba(210, 207, 255, 0.24), transparent 70%);
+                rgba(210, 207, 255, 0.08), transparent 70%);
   }
-  .btn:hover::before, .feature:hover::before, .dl-card:hover::before,
+  .btn:hover::before, .nav-toggle:hover::before, .nav-links a:hover::before,
+  .footer-links a:hover::before, .feature:hover::before, .dl-card:hover::before,
   .portable:hover::before, .closing:hover::before, .ul-list:hover::before,
-  .nav-toggle:hover::before, .nav-links a:hover::before,
-  .footer-links a:hover::before {
+  .stat:hover::before, .sha:hover::before, .sync-note:hover::before,
+  .faq-item:hover::before {
     opacity: 1;
   }
 }
@@ -1149,22 +1153,34 @@ kbd {
 .faq {
   border-top: 1px solid var(--line);
 }
-.faq details {
+.faq-item {
   border-bottom: 1px solid var(--line);
 }
-.faq summary {
+.faq-q {
   position: relative;
+  display: block;
+  width: 100%;
   padding: 22px 44px 22px 0;
-  cursor: pointer;
-  list-style: none;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: -0.01em;
+  text-align: left;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
   transition: color 0.15s ease;
 }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary:hover { color: var(--accent-2); }
-.faq summary::after {
+.faq-q:hover { color: var(--accent-2); }
+.faq-q:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.faq-q::after {
   content: "+";
   position: absolute;
   right: 6px;
@@ -1175,22 +1191,21 @@ kbd {
   color: var(--accent);
   transition: transform 0.2s ease;
 }
-.faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
-.faq details p {
+.faq-item.is-open .faq-q::after { transform: translateY(-50%) rotate(45deg); }
+/* The answer keeps its natural height in the DOM; main.js animates the
+   wrapper between 0 and scrollHeight, then lets it fall back to auto. */
+.faq-a {
+  height: 0;
+  overflow: hidden;
+  transition: height 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.faq-item.is-open .faq-a { height: auto; }
+.faq-a p {
   padding: 0 40px 24px 0;
   font-size: 0.9rem;
   color: var(--muted);
   max-width: 52rem;
 }
-/* main.js wraps each answer so the accordion can animate open and shut. */
-.faq-body {
-  height: 0;
-  overflow: hidden;
-}
-.faq details.is-animating .faq-body {
-  transition: height 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.faq details.is-closing summary::after { transform: translateY(-50%); }
 
 /* --- closing ---------------------------------------------------- */
 
@@ -1262,13 +1277,13 @@ kbd {
     background: transparent;
     color: var(--muted);
   }
-  .faq summary:hover { color: inherit; }
+  .faq-q:hover { color: inherit; }
 }
 
 /* Any coarse pointer - phones, tablets and touch laptops - replaces the
    browser's translucent blue tap flash with a quick, deliberate press. */
 @media (any-pointer: coarse) {
-  a, button, summary { -webkit-tap-highlight-color: transparent; }
+  a, button { -webkit-tap-highlight-color: transparent; }
 
   .btn { transition-duration: 0.12s; }
   .btn:active { transform: scale(0.955); }
@@ -1286,7 +1301,7 @@ kbd {
     background: rgba(138, 138, 255, 0.18);
     color: var(--text);
   }
-  .faq summary:active { color: var(--accent-2); }
+  .faq-q:active { color: var(--accent-2); }
 
   .brand:active, .footer-brand:active, .ul-version:active { opacity: 0.65; }
   .nav-toggle:active {
@@ -1297,7 +1312,7 @@ kbd {
 }
 
 /* Remove the 300 ms double-tap zoom delay on controls; pinch zoom still works. */
-a, button, summary { touch-action: manipulation; }
+a, button { touch-action: manipulation; }
 
 /* --- reveal / motion -------------------------------------------- */
 
@@ -1317,7 +1332,7 @@ a, button, summary { touch-action: manipulation; }
   .poster-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
   .shot-frame, .mock-wrap:hover .shot-frame { transform: none; transition: none; }
   .shot-scroll img { transform: none; }
-  .btn, .feature, .key { transition: none; }
+  .btn, .feature, .key, .faq-a { transition: none; }
 }
 
 /* --- responsive -------------------------------------------------- */

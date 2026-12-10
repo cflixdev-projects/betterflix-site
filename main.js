@@ -95,9 +95,23 @@ const measurePin = () => {
     return;
   }
   pinTravel = Math.max(0, pinTarget.offsetHeight - pinViewport.offsetHeight);
+
+  // On desktop the pinned screenshot sits in the middle of the viewport
+  // instead of hugging the top edge. Phones keep their compact offset.
+  if (window.innerWidth >= 1041) {
+    const centered = Math.round((window.innerHeight - pinSticky.offsetHeight) / 2);
+    pinSticky.style.top = Math.max(92, centered) + "px";
+  } else {
+    pinSticky.style.removeProperty("top");
+  }
   pinStickyTop = parseFloat(getComputedStyle(pinSticky).top) || 0;
+
+  // If the sticky top pushes the frame down on load, add that shift to the
+  // region so the image glide and the unpin finish at the same moment.
+  const regionTop = pinRegion.getBoundingClientRect().top + window.scrollY;
+  const shift = Math.max(0, pinStickyTop - regionTop);
   pinRegion.style.height = pinTravel > 0
-    ? `${pinSticky.offsetHeight + pinTravel}px`
+    ? `${pinSticky.offsetHeight + pinTravel + shift}px`
     : "";
 };
 
@@ -109,7 +123,8 @@ const applyPin = () => {
   }
   const y = window.scrollY;
   const top = pinRegion.getBoundingClientRect().top + y;
-  const p = Math.min(1, Math.max(0, (y - (top - pinStickyTop)) / pinTravel));
+  const start = Math.max(0, top - pinStickyTop);
+  const p = Math.min(1, Math.max(0, (y - start) / pinTravel));
   pinTarget.style.setProperty("--sy", (-p * pinTravel).toFixed(2) + "px");
   pinFrame?.classList.toggle("is-end", p >= 0.995);
 };
@@ -140,8 +155,9 @@ if (pinRegion && pinSticky && pinViewport && pinTarget) {
 // radial light follows it across buttons, cards and nav items.
 if (matchMedia("(hover: hover)").matches) {
   const revealTargets = document.querySelectorAll(
-    ".btn, .feature, .dl-card, .portable, .closing, .ul-list, " +
-    ".nav-toggle, .nav-links a, .footer-links a"
+    ".btn, .nav-toggle, .nav-links a, .footer-links a, " +
+    ".feature, .dl-card, .portable, .closing, .ul-list, " +
+    ".stat, .sha, .sync-note, .faq-item"
   );
   for (const el of revealTargets) {
     el.addEventListener("pointermove", (event) => {
@@ -210,63 +226,60 @@ document.querySelectorAll(".sha-copy").forEach((btn) => {
 });
 
 // Smooth FAQ accordion ------------------------------------------------------
-// <details> snaps open and shut by default. Wrap each answer in a body and
-// animate its height so questions expand and collapse softly. Without JS, or
-// with reduced motion, the native details behaviour is left untouched.
-if (!reducedMotion.matches) {
-  document.querySelectorAll(".faq details").forEach((details) => {
-    const summary = details.querySelector("summary");
-    if (!summary) return;
+// Questions are real buttons and the answers animate between 0 and their
+// natural height. Nothing is left to the native <details> toggle, so a click
+// can only ever open or close the item the visitor picked.
+document.querySelectorAll(".faq-item").forEach((item) => {
+  const question = item.querySelector(".faq-q");
+  const answer = item.querySelector(".faq-a");
+  if (!question || !answer) return;
 
-    const body = document.createElement("div");
-    body.className = "faq-body";
-    while (summary.nextSibling) body.appendChild(summary.nextSibling);
-    details.appendChild(body);
+  let animating = false;
+  let open = false;
+  let lastToggle = -1000;
 
-    let animating = false;
+  const settle = (next) => {
+    animating = false;
+    open = next;
+    item.classList.toggle("is-open", next);
+    question.setAttribute("aria-expanded", String(next));
+    // Open falls back to the natural height; closed stays pinned at zero so
+    // a skipped transition or a background tab can never leave a gap.
+    answer.style.height = next ? "" : "0px";
+  };
 
-    const settle = (open) => {
-      if (!animating) return;
-      animating = false;
-      details.open = open;
-      details.classList.remove("is-animating", "is-closing");
-      body.style.height = "";
+  const toggle = (next) => {
+    const now = performance.now();
+    // Ignore double taps and clicks that arrive while the previous glide is
+    // still settling, so one press can never open and immediately close again.
+    if (animating || now - lastToggle < 360) return;
+    lastToggle = now;
+    const from = answer.getBoundingClientRect().height;
+    animating = true;
+    open = next;
+    item.classList.toggle("is-open", next);
+    question.setAttribute("aria-expanded", String(next));
+
+    // Pin the current height, force a style flush, then glide to the target.
+    answer.style.height = from + "px";
+    answer.offsetHeight;
+    answer.style.height = next ? answer.scrollHeight + "px" : "0px";
+
+    const onEnd = (event) => {
+      if (event.target !== answer) return;
+      answer.removeEventListener("transitionend", onEnd);
+      settle(next);
     };
+    answer.addEventListener("transitionend", onEnd);
+    // Safety net for skipped transitions (background tabs, reduced motion).
+    setTimeout(() => {
+      answer.removeEventListener("transitionend", onEnd);
+      if (animating) settle(next);
+    }, 360);
+  };
 
-    const animate = (open) => {
-      animating = true;
-      if (open) {
-        details.open = true;
-        details.classList.add("is-animating");
-        body.style.height = "0px";
-        body.offsetHeight; // commit the start height before transitioning
-        body.style.height = body.scrollHeight + "px";
-      } else {
-        details.classList.add("is-closing", "is-animating");
-        body.style.height = body.offsetHeight + "px";
-        body.offsetHeight;
-        body.style.height = "0px";
-      }
-
-      const onEnd = (event) => {
-        if (event.target !== body) return;
-        body.removeEventListener("transitionend", onEnd);
-        settle(open);
-      };
-      body.addEventListener("transitionend", onEnd);
-      // Safety net for skipped transitions (background tabs, forced motion).
-      setTimeout(() => {
-        body.removeEventListener("transitionend", onEnd);
-        settle(open);
-      }, 420);
-    };
-
-    summary.addEventListener("click", (event) => {
-      event.preventDefault();
-      if (!animating) animate(!details.open);
-    });
-  });
-}
+  question.addEventListener("click", () => toggle(!open));
+});
 
 // Footer year
 const year = document.getElementById("year");
