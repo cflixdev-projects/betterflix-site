@@ -73,12 +73,12 @@ if (
 // While the page scrolls, the screenshot frame stays put and the tall capture
 // inside it glides to its last visible row; only then does the page move on.
 // The region gets exactly the height it needs, so the pin ends where the
-// image ends. Only active on wide screens without reduced motion.
+// image ends. Active on desktop, phones and tablets without reduced motion.
 const pinRegion = document.getElementById("mockRegion");
 const pinSticky = document.getElementById("mockWrap");
 const pinViewport = document.getElementById("shotScroll");
 const pinTarget = pinViewport?.querySelector("img");
-const wideScreen = matchMedia("(min-width: 1041px)");
+const pinFrame = pinViewport?.closest(".shot-frame");
 let pinTravel = 0;
 let pinStickyTop = 0;
 let pinActive = false;
@@ -86,11 +86,12 @@ let pinQueued = false;
 
 const measurePin = () => {
   pinActive = Boolean(pinRegion && pinSticky && pinViewport && pinTarget) &&
-              wideScreen.matches && !reducedMotion.matches;
+              !reducedMotion.matches;
   if (!pinActive) {
     pinTravel = 0;
     pinRegion?.style.removeProperty("height");
     pinTarget?.style.removeProperty("--sy");
+    pinFrame?.classList.add("is-end");
     return;
   }
   pinTravel = Math.max(0, pinTarget.offsetHeight - pinViewport.offsetHeight);
@@ -102,11 +103,15 @@ const measurePin = () => {
 
 const applyPin = () => {
   pinQueued = false;
-  if (!pinActive || !pinTravel) return;
+  if (!pinActive || !pinTravel) {
+    pinFrame?.classList.add("is-end");
+    return;
+  }
   const y = window.scrollY;
   const top = pinRegion.getBoundingClientRect().top + y;
   const p = Math.min(1, Math.max(0, (y - (top - pinStickyTop)) / pinTravel));
   pinTarget.style.setProperty("--sy", (-p * pinTravel).toFixed(2) + "px");
+  pinFrame?.classList.toggle("is-end", p >= 0.995);
 };
 
 const queuePin = () => {
@@ -123,7 +128,6 @@ if (pinRegion && pinSticky && pinViewport && pinTarget) {
   window.addEventListener("load", () => { measurePin(); queuePin(); });
   pinTarget.addEventListener("load", () => { measurePin(); queuePin(); });
   document.fonts?.ready.then(() => { measurePin(); queuePin(); });
-  wideScreen.addEventListener("change", () => { measurePin(); queuePin(); });
   reducedMotion.addEventListener("change", () => { measurePin(); queuePin(); });
   if ("ResizeObserver" in window) {
     // Fonts, breakpoints and scrollbar changes all resize the sticky frame.
@@ -131,23 +135,25 @@ if (pinRegion && pinSticky && pinViewport && pinTarget) {
   }
 }
 
-// Mobile hero screenshot -----------------------------------------------------
-// On phones and tablets the tall capture is a swipeable scroll area. The
-// bottom fade hides once the visitor has reached the last row.
-const shotScroller = document.getElementById("shotScroll");
-const shotFrame = shotScroller?.closest(".shot-frame");
-if (shotScroller && shotFrame) {
-  const syncShotFade = () => {
-    const atEnd =
-      shotScroller.scrollTop + shotScroller.clientHeight >=
-      shotScroller.scrollHeight - 8;
-    shotFrame.classList.toggle("is-end", atEnd);
-  };
-  shotScroller.addEventListener("scroll", syncShotFade, { passive: true });
-  window.addEventListener("resize", syncShotFade);
-  window.addEventListener("load", syncShotFade);
-  shotScroller.querySelector("img")?.addEventListener("load", syncShotFade);
-  syncShotFade();
+// Fluent-style reveal --------------------------------------------------------
+// Feed the pointer position of the hovered control to CSS, where a soft
+// radial light follows it across buttons, cards and nav items.
+if (matchMedia("(hover: hover)").matches) {
+  const revealTargets = document.querySelectorAll(
+    ".btn, .feature, .dl-card, .portable, .closing, .ul-list, " +
+    ".nav-toggle, .nav-links a, .footer-links a"
+  );
+  for (const el of revealTargets) {
+    el.addEventListener("pointermove", (event) => {
+      const rect = el.getBoundingClientRect();
+      el.style.setProperty("--px", (((event.clientX - rect.left) / rect.width) * 100).toFixed(2) + "%");
+      el.style.setProperty("--py", (((event.clientY - rect.top) / rect.height) * 100).toFixed(2) + "%");
+    }, { passive: true });
+    el.addEventListener("pointerleave", () => {
+      el.style.removeProperty("--px");
+      el.style.removeProperty("--py");
+    });
+  }
 }
 
 // Reading progress + pointer spotlight --------------------------------------
@@ -202,6 +208,65 @@ document.querySelectorAll(".sha-copy").forEach((btn) => {
     }
   });
 });
+
+// Smooth FAQ accordion ------------------------------------------------------
+// <details> snaps open and shut by default. Wrap each answer in a body and
+// animate its height so questions expand and collapse softly. Without JS, or
+// with reduced motion, the native details behaviour is left untouched.
+if (!reducedMotion.matches) {
+  document.querySelectorAll(".faq details").forEach((details) => {
+    const summary = details.querySelector("summary");
+    if (!summary) return;
+
+    const body = document.createElement("div");
+    body.className = "faq-body";
+    while (summary.nextSibling) body.appendChild(summary.nextSibling);
+    details.appendChild(body);
+
+    let animating = false;
+
+    const settle = (open) => {
+      if (!animating) return;
+      animating = false;
+      details.open = open;
+      details.classList.remove("is-animating", "is-closing");
+      body.style.height = "";
+    };
+
+    const animate = (open) => {
+      animating = true;
+      if (open) {
+        details.open = true;
+        details.classList.add("is-animating");
+        body.style.height = "0px";
+        body.offsetHeight; // commit the start height before transitioning
+        body.style.height = body.scrollHeight + "px";
+      } else {
+        details.classList.add("is-closing", "is-animating");
+        body.style.height = body.offsetHeight + "px";
+        body.offsetHeight;
+        body.style.height = "0px";
+      }
+
+      const onEnd = (event) => {
+        if (event.target !== body) return;
+        body.removeEventListener("transitionend", onEnd);
+        settle(open);
+      };
+      body.addEventListener("transitionend", onEnd);
+      // Safety net for skipped transitions (background tabs, forced motion).
+      setTimeout(() => {
+        body.removeEventListener("transitionend", onEnd);
+        settle(open);
+      }, 420);
+    };
+
+    summary.addEventListener("click", (event) => {
+      event.preventDefault();
+      if (!animating) animate(!details.open);
+    });
+  });
+}
 
 // Footer year
 const year = document.getElementById("year");

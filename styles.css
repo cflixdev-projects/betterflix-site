@@ -263,6 +263,42 @@ p { margin: 0; }
 .btn-sm { height: 42px; padding: 0 18px; font-size: 0.9rem; border-radius: 11px; }
 .btn-block { width: 100%; }
 
+/* --- fluent reveal ---------------------------------------------- */
+/* A soft light follows the pointer across buttons and cards, like the
+   Windows 11 hover reveal. main.js writes --px/--py; the pseudo-element sits
+   between each surface and its content (z-index: -1), so text stays crisp. */
+@media (hover: hover) {
+  .btn, .feature, .dl-card, .portable, .closing, .ul-list,
+  .nav-toggle, .nav-links a, .footer-links a {
+    --reveal-size: 160px;
+    position: relative;
+    isolation: isolate;
+  }
+  .feature, .dl-card, .portable, .closing, .ul-list {
+    --reveal-size: 250px;
+  }
+  .btn::before, .feature::before, .dl-card::before, .portable::before,
+  .closing::before, .ul-list::before, .nav-toggle::before,
+  .nav-links a::before, .footer-links a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(var(--reveal-size) circle at var(--px, 50%) var(--py, 50%),
+                rgba(210, 207, 255, 0.24), transparent 70%);
+  }
+  .btn:hover::before, .feature:hover::before, .dl-card:hover::before,
+  .portable:hover::before, .closing:hover::before, .ul-list:hover::before,
+  .nav-toggle:hover::before, .nav-links a:hover::before,
+  .footer-links a:hover::before {
+    opacity: 1;
+  }
+}
+
 /* --- nav -------------------------------------------------------- */
 
 .nav {
@@ -464,17 +500,12 @@ p { margin: 0; }
 /* Pinned hero: while the visitor scrolls, the app screenshot stays put and the
    catalogue inside it glides to the last row; only then does the page move on.
    main.js measures the image and gives the region exactly the needed height. */
-@media (min-width: 1041px) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   .js .hero-grid { align-items: start; }
-  .js .hero-copy {
-    position: sticky;
-    top: 118px;
-  }
   .js .mock-wrap {
     position: sticky;
-    top: 92px;
+    top: 76px;
   }
-  .js .shot-frame { aspect-ratio: 16 / 9; }
   .js .shot-scroll {
     position: absolute;
     inset: 0;
@@ -485,32 +516,21 @@ p { margin: 0; }
     will-change: transform;
   }
 }
-/* Phones and tablets: the tall app capture becomes a swipeable frame. The
-   image keeps its full height inside a 5:6 window, so a finger (or wheel)
-   moves through the catalogue instead of showing one static crop. */
-@media (max-width: 1040px) {
-  .shot-frame {
+@media (min-width: 1041px) and (prefers-reduced-motion: no-preference) {
+  .js .hero-copy {
+    position: sticky;
+    top: 118px;
+  }
+  .js .mock-wrap { top: 92px; }
+  .js .shot-frame { aspect-ratio: 16 / 9; }
+}
+/* Phones and tablets get the same forced scroll-through as desktop: the 5:6
+   frame pins and the page scroll glides the tall capture to its last row.
+   Without JS, or with reduced motion, the capture is simply shown in full. */
+@media (max-width: 1040px) and (prefers-reduced-motion: no-preference) {
+  .js .shot-frame {
     aspect-ratio: 5 / 6;
     max-height: min(70vh, 560px);
-  }
-  .shot-scroll {
-    position: absolute;
-    inset: 0;
-    overflow-y: auto;
-    overflow-x: hidden;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-y;
-    scrollbar-width: none;
-  }
-  .shot-scroll::-webkit-scrollbar { display: none; }
-  .shot-scroll img {
-    width: 100%;
-    max-width: none;
-    height: auto;
-  }
-  .shot-scroll:focus-visible {
-    outline: 2px solid var(--accent-2);
-    outline-offset: -2px;
   }
   .shot-frame:not(.is-end) .shot-fade { opacity: 1; }
 }
@@ -1162,6 +1182,15 @@ kbd {
   color: var(--muted);
   max-width: 52rem;
 }
+/* main.js wraps each answer so the accordion can animate open and shut. */
+.faq-body {
+  height: 0;
+  overflow: hidden;
+}
+.faq details.is-animating .faq-body {
+  transition: height 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.faq details.is-closing summary::after { transform: translateY(-50%); }
 
 /* --- closing ---------------------------------------------------- */
 
