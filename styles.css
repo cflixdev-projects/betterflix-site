@@ -64,6 +64,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -345,7 +346,7 @@ p { margin: 0; }
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -180px -12% auto;
+  inset: -180px 0 auto;
   height: 760px;
   background:
     radial-gradient(46% 56% at 30% 42%, rgba(126, 116, 255, 0.19), transparent 70%),
