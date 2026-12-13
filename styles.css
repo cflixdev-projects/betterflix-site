@@ -1319,12 +1319,18 @@ a, button { touch-action: manipulation; }
 
 /* --- reveal / motion -------------------------------------------- */
 
-.js .reveal.in {
-  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+/* Scroll reveal: content stays visible unless main.js confirms
+   IntersectionObserver + motion support, then it fades and rises in once. */
+.reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.65s ease,
+    transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-@keyframes rise {
-  from { transform: translateY(16px); }
-  to { transform: none; }
+.reveal-ready .reveal.in {
+  opacity: 1;
+  transform: none;
 }
 /* Touch screens drop the two continuous effects that cost frames while a
    phone scrolls: the blurred sticky nav and the drifting aurora. Reveals
@@ -1335,18 +1341,14 @@ a, button { touch-action: manipulation; }
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  .js .reveal.in { animation: fade-in-soft 0.42s ease; }
+  .reveal-ready .reveal { transform: none; transition: opacity 0.5s ease; }
 }
 @media (max-width: 760px) {
   .hero::before { animation: none; }
 }
-@keyframes fade-in-soft {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .reveal.in { animation: none; }
+  .reveal-ready .reveal { opacity: 1; transform: none; transition: none; }
   .icon-chip { animation: none; }
   .hero::before { animation: none; }
   .hero::after { display: none; }

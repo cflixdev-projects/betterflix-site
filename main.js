@@ -20,22 +20,37 @@ const onScroll = () => nav?.classList.toggle("is-stuck", window.scrollY > 8);
 onScroll();
 window.addEventListener("scroll", onScroll, { passive: true });
 
-// Reveal on scroll — progressive enhancement: content is visible by default.
-const targets = document.querySelectorAll(".reveal");
-if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+// Reveal on scroll - progressive enhancement: content is visible by default.
+const targets = [...document.querySelectorAll(".reveal")];
+const motionOk = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (targets.length && "IntersectionObserver" in window && motionOk) {
+  document.documentElement.classList.add("reveal-ready");
+
+  // Stagger siblings so grids cascade instead of popping in all at once.
+  const groups = new Map();
+  for (const el of targets) {
+    const list = groups.get(el.parentElement) || [];
+    list.push(el);
+    groups.set(el.parentElement, list);
+  }
+  for (const list of groups.values()) {
+    list.forEach((el, i) => { el.dataset.revealDelay = String(Math.min(i, 5) * 70); });
+  }
+
   const io = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        if (entry.isIntersecting) {
-          // The class only plays a one-shot animation; remove it afterwards so
-          // an interrupted or unsupported animation can never hide content.
-          entry.target.classList.add("in");
-          window.setTimeout(() => entry.target.classList.remove("in"), 800);
-          io.unobserve(entry.target);
-        }
+        if (!entry.isIntersecting) continue;
+        const el = entry.target;
+        const delay = Number(el.dataset.revealDelay) || 0;
+        if (delay) el.style.transitionDelay = `${delay}ms`;
+        el.classList.add("in");
+        // Drop the delay afterwards so it never slows later transitions.
+        window.setTimeout(() => { el.style.transitionDelay = ""; }, 900 + delay);
+        io.unobserve(el);
       }
     },
-    { rootMargin: "0px 0px -12% 0px", threshold: 0.08 }
+    { rootMargin: "0px 0px -10% 0px", threshold: 0.08 }
   );
   targets.forEach((el) => io.observe(el));
 }
