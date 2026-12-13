@@ -535,6 +535,9 @@ p { margin: 0; }
   .js .shot-frame {
     aspect-ratio: 5 / 6;
     max-height: min(70vh, 560px);
+    /* svh ignores the collapsing phone URL bar, so the pinned frame never
+       changes height mid-scroll (that was the visible upward jump). */
+    max-height: min(70svh, 560px);
   }
   .shot-frame:not(.is-end) .shot-fade { opacity: 1; }
 }
@@ -1323,6 +1326,24 @@ a, button { touch-action: manipulation; }
   from { transform: translateY(16px); }
   to { transform: none; }
 }
+/* Touch screens drop the two continuous effects that cost frames while a
+   phone scrolls: the blurred sticky nav and the drifting aurora. Reveals
+   fade in place instead of rising, so a fast flick stays calm. */
+@media (any-pointer: coarse) {
+  .nav.is-stuck {
+    background: rgba(7, 7, 12, 0.97);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .js .reveal.in { animation: fade-in-soft 0.42s ease; }
+}
+@media (max-width: 760px) {
+  .hero::before { animation: none; }
+}
+@keyframes fade-in-soft {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .reveal.in { animation: none; }
@@ -1387,7 +1408,7 @@ a, button { touch-action: manipulation; }
   .sha .btn { align-self: stretch; }
   .closing { margin-bottom: 70px; padding: 44px 22px; }
   .footer-grid { flex-direction: column; align-items: flex-start; }
-  .shot-frame { transform: none; }
+  .shot-frame { transform: none; will-change: auto; }
   .tilt-hint { font-size: 0.62rem; letter-spacing: 0.12em; }
   .icon-chip { right: -6px; top: -16px; width: 62px; height: 62px; }
   .icon-chip img { border-radius: 13px; }

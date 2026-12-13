@@ -80,6 +80,7 @@ const pinViewport = document.getElementById("shotScroll");
 const pinTarget = pinViewport?.querySelector("img");
 const pinFrame = pinViewport?.closest(".shot-frame");
 let pinTravel = 0;
+let pinSpan = 0;
 let pinStickyTop = 0;
 let pinActive = false;
 let pinQueued = false;
@@ -95,6 +96,9 @@ const measurePin = () => {
     return;
   }
   pinTravel = Math.max(0, pinTarget.offsetHeight - pinViewport.offsetHeight);
+  // Phones flick-scroll much faster than a wheel, so the glide gets a longer
+  // span there: the screenshot moves slower and the pin ends less abruptly.
+  pinSpan = pinTravel * (window.innerWidth <= 1040 ? 1.4 : 1);
 
   // On desktop the pinned screenshot sits in the middle of the viewport
   // instead of hugging the top edge. Phones keep their compact offset.
@@ -111,7 +115,7 @@ const measurePin = () => {
   const regionTop = pinRegion.getBoundingClientRect().top + window.scrollY;
   const shift = Math.max(0, pinStickyTop - regionTop);
   pinRegion.style.height = pinTravel > 0
-    ? `${pinSticky.offsetHeight + pinTravel + shift}px`
+    ? `${pinSticky.offsetHeight + pinSpan + shift}px`
     : "";
 };
 
@@ -124,7 +128,10 @@ const applyPin = () => {
   const y = window.scrollY;
   const top = pinRegion.getBoundingClientRect().top + y;
   const start = Math.max(0, top - pinStickyTop);
-  const p = Math.min(1, Math.max(0, (y - start) / pinTravel));
+  const raw = Math.min(1, Math.max(0, (y - start) / (pinSpan || 1)));
+  // On phones ease the curve (smoothstep): the glide starts gently, keeps its
+  // speed in the middle and settles softly instead of stopping dead.
+  const p = window.innerWidth <= 1040 ? raw * raw * (3 - 2 * raw) : raw;
   pinTarget.style.setProperty("--sy", (-p * pinTravel).toFixed(2) + "px");
   pinFrame?.classList.toggle("is-end", p >= 0.995);
 };
