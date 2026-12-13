@@ -1,6 +1,6 @@
 {
-    "version":  "1.1.25",
-    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.25.exe",
-    "sha256":  "3307cfd9d5cceb025af9d7ab947e7fd39ec864125b9a11cede883ceb095af233",
-    "changelog":  "Glas-Dialoge decken jetzt die ganze Karte: DPR-Normalisierung behebt den transparenten rechten Rand bei 125%-Windows-Skalierung."
+    "version":  "1.1.26",
+    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.26.exe",
+    "sha256":  "bce0800be090dcb507e9a63dc65f9f88c1ea1be87fb23bd791285119c4284a8a",
+    "changelog":  "Double spaces and punctuation (: \u0026 \u0027) in titles now map to the correct page slug - fixes Die Tribute von Panem - The Hunger Games"
 }
