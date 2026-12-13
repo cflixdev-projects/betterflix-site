@@ -241,29 +241,17 @@ try {
 }
 
 # --- announce the update in the Lobby ---------------------------------------
-# Posts as the admin account using the Firebase CLI login (project owner),
-# because the release machine has no admin password. Never blocks a release.
+# Posts as the admin account via the Firebase CLI login (project owner).
+# Never blocks a release.
 if ($SkipSocial) {
     Write-Host "SkipSocial: no Lobby announcement."
-} elseif (-not (Get-Command firebase -ErrorAction SilentlyContinue)) {
-    Write-Host "WARN: firebase CLI not found - Lobby announcement skipped." -ForegroundColor Yellow
 } else {
     try {
-        $socialLines = ($items | ForEach-Object { "- $($_.Title): $($_.Text)" }) -join "`n"
-        $socialText = "BetterFlix $Version ist da!`n`n$socialLines`n`nWebsite: https://cflixdev-projects.github.io/betterflix-site/`nWindows-Download: https://cflixdev-projects.github.io/betterflix-site/downloads/$installerName"
-        $socialPost = [ordered]@{
-            uid          = "PtWRtY1Nq4VWJDidCZzOHqv2vMp2"
-            text         = $socialText
-            createdAt    = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
-            likeCount    = 0
-            commentCount = 0
-            viewCount    = 0
-        } | ConvertTo-Json -Depth 4
-        $socialTmp = Join-Path ([System.IO.Path]::GetTempPath()) "bfx-lobby-announcement.json"
-        [System.IO.File]::WriteAllText($socialTmp, $socialPost, $utf8NoBom)
-        firebase database:push /social/posts $socialTmp --project betterflix-aliases --instance betterflix-aliases-default-rtdb | Out-Null
-        Remove-Item $socialTmp -Force -ErrorAction SilentlyContinue
-        Write-Host "Lobby: update announcement posted as admin."
+        & (Join-Path $root "announce-social.ps1") `
+            -Title "BetterFlix $Version ist da!" `
+            -Notes ($items | ForEach-Object { "$($_.Title): $($_.Text)" }) `
+            -Platform Windows `
+            -DownloadUrl "https://cflixdev-projects.github.io/betterflix-site/downloads/$installerName"
     } catch {
         Write-Host "WARN: Lobby announcement failed - the release itself is live." -ForegroundColor Yellow
     }

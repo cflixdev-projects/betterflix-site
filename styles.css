@@ -292,7 +292,7 @@ p { margin: 0; }
     opacity: 0;
     transition: opacity 0.3s ease;
     background: radial-gradient(var(--reveal-size) circle at var(--px, 50%) var(--py, 50%),
-                rgba(210, 207, 255, 0.08), transparent 70%);
+                rgba(210, 207, 255, 0.05), transparent 70%);
   }
   .btn:hover::before, .nav-toggle:hover::before, .nav-links a:hover::before,
   .footer-links a:hover::before, .feature:hover::before, .dl-card:hover::before,
@@ -1401,7 +1401,6 @@ a, button { touch-action: manipulation; }
   .nav-actions .btn { display: none; }
   .section { padding: 74px 0; }
   .hero { padding: 42px 0 30px; }
-  .hero h1 br { display: none; }
   .features { grid-template-columns: repeat(2, 1fr); }
   .stats { margin-top: 18px; }
   .stat { padding: 18px 20px; }
