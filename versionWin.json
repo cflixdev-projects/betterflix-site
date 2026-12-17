@@ -1,6 +1,6 @@
 {
-    "version":  "1.1.31",
-    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.31.exe",
-    "sha256":  "150842c8f8da9e7a448151602361d6baf1b2de3d159b9d731dd841e840d7a741",
-    "changelog":  "Only the version number changed"
+    "version":  "1.1.32",
+    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.32.exe",
+    "sha256":  "7fc4defff3baf7d89b085db5b32fae74a0c8ff46a3e5ab471b5342e889c1728d",
+    "changelog":  "Windows checks the alias registry like Android again Aliases and stream links cached - 30 entries max, oldest unused evicted, replays open instantly"
 }
