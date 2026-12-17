@@ -1,6 +1,6 @@
 {
-    "version":  "1.1.26",
-    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.26.exe",
-    "sha256":  "bce0800be090dcb507e9a63dc65f9f88c1ea1be87fb23bd791285119c4284a8a",
-    "changelog":  "Double spaces and punctuation (: \u0026 \u0027) in titles now map to the correct page slug - fixes Die Tribute von Panem - The Hunger Games"
+    "version":  "1.1.27",
+    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.27.exe",
+    "sha256":  "1ec4428d2c9e9c3bdc7d1708c9e81bf8abd79513e65c8c763e878f71f99e819d",
+    "changelog":  "Shows and movies whose page slug differs from the TMDB title now consult the alias registry before falling back to CineSrc - SpongeBob Schwammkopf opens the real source again Aliases are loaded once at launch and reused, and the registry is refreshed whenever a cached alias stops working"
 }
