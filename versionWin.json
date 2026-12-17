@@ -1,6 +1,6 @@
 {
-    "version":  "1.1.30",
-    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.30.exe",
-    "sha256":  "0370b5082a9a704fcbdf6c6e80dbbfb1bd05395e187ace9fb3fc9b5410767d6e",
-    "changelog":  "Stream opening behaves like 1.1.26 again"
+    "version":  "1.1.31",
+    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.31.exe",
+    "sha256":  "150842c8f8da9e7a448151602361d6baf1b2de3d159b9d731dd841e840d7a741",
+    "changelog":  "Only the version number changed"
 }
