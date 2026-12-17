@@ -1,6 +1,6 @@
 {
-    "version":  "1.1.28",
-    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.28.exe",
-    "sha256":  "131f5ca86f9f594b17b6865c9c67310d40eb8d2a6abf05748d13864b335e0bb5",
-    "changelog":  "Same one-shot alias check as the Android app Opens instantly - posters stream in afterwards"
+    "version":  "1.1.29",
+    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.29.exe",
+    "sha256":  "a877c184dc550beb988eef2a64ca21ee601510a2ac3400e8620ea3b6d02b2526",
+    "changelog":  "The browser now opens the stream host directly instead of following a redirect"
 }
