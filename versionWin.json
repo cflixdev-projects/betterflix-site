@@ -1,6 +1,6 @@
 {
-    "version":  "1.1.29",
-    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.29.exe",
-    "sha256":  "a877c184dc550beb988eef2a64ca21ee601510a2ac3400e8620ea3b6d02b2526",
-    "changelog":  "The browser now opens the stream host directly instead of following a redirect"
+    "version":  "1.1.30",
+    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.30.exe",
+    "sha256":  "0370b5082a9a704fcbdf6c6e80dbbfb1bd05395e187ace9fb3fc9b5410767d6e",
+    "changelog":  "Stream opening behaves like 1.1.26 again"
 }
