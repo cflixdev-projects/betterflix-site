@@ -1,6 +1,6 @@
 {
-    "version":  "1.1.27",
-    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.27.exe",
-    "sha256":  "1ec4428d2c9e9c3bdc7d1708c9e81bf8abd79513e65c8c763e878f71f99e819d",
-    "changelog":  "Shows and movies whose page slug differs from the TMDB title now consult the alias registry before falling back to CineSrc - SpongeBob Schwammkopf opens the real source again Aliases are loaded once at launch and reused, and the registry is refreshed whenever a cached alias stops working"
+    "version":  "1.1.28",
+    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.28.exe",
+    "sha256":  "131f5ca86f9f594b17b6865c9c67310d40eb8d2a6abf05748d13864b335e0bb5",
+    "changelog":  "Same one-shot alias check as the Android app Opens instantly - posters stream in afterwards"
 }
