@@ -1,5 +1,5 @@
 {
-    "updated":  "2026-12-17T12:48:00Z",
+    "updated":  "2026-12-17T12:49:20Z",
     "note":  "Known BetterFlix builds. status: active = normal, deprecated = works but nudges to update, blocked = app shows the message and exits. Builds not listed here are treated as active.",
     "announcement":  {
                          "id":  "ann-none",
@@ -76,7 +76,7 @@
                        "platform":  "windows",
                        "version":  "1.1.22",
                        "versionCode":  112200,
-                       "file":  "downloads/BetterFlix-Setup-1.1.22.exe",
+                       "file":  "https://github.com/cflixdev-projects/betterflix-site/releases/download/v1.1.22-win/BetterFlix-Setup-1.1.22.exe",
                        "sha256":  "AE55BC1B33FC4D713BDC86E9B0278FCF29BB6044412A25A302FF22F9B531990B",
                        "released":  "2026-12-09",
                        "status":  "deprecated",
