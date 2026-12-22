@@ -59,6 +59,10 @@ $newBuild = [ordered]@{
     released    = (Get-Date -Format "yyyy-MM-dd")
     status      = "active"
     message     = ""
+    # Shown in the in-app update dialog. Keep it short.
+    changelog   = (($Notes | ForEach-Object { $_ -split ';' }) |
+        Where-Object { $_.Trim() -ne '' } |
+        ForEach-Object { $_.Trim() -replace '\|', ': ' }) -join "`n"
 }
 $registry.builds = @($newBuild) + @($registry.builds)
 $registry.updated = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
