@@ -1,6 +1,6 @@
 {
-    "version":  "1.1.38",
-    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.38.exe",
-    "sha256":  "dabcf14a689412d2caab5dafc0891f00247a5e4f70110d4600f3f7c4e579ea8e",
-    "changelog":  "+SeEp label, rounder corners"
+    "version":  "1.1.39",
+    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.39.exe",
+    "sha256":  "a9fc8d67704f067fa04de9191531a378943abb2d71406be0df2d8b59bb8bd031",
+    "changelog":  "Draggable from the whole card, smaller play icon, rounder corners"
 }
