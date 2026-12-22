@@ -1,6 +1,6 @@
 {
-    "version":  "1.1.33",
-    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.33.exe",
-    "sha256":  "2145df9f34678383973a2df0d5dcb9393f1dd80bd3036d5b1468c37361cc4b52",
-    "changelog":  "Tray icon and Ctrl+Alt+M overlay card with the current watch card, play, prev and next"
+    "version":  "1.1.34",
+    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.34.exe",
+    "sha256":  "f51a22516f824e83b3f286a0998728606b0ebe197e631a0a52cbc2f46bd9a3b1",
+    "changelog":  "Runs in the tray after closing, 3 sizes (large, standard, compact) Ctrl+Alt+M works globally now and can be changed in Settings"
 }
