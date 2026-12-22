@@ -69,6 +69,9 @@ $indexPath = Join-Path $root "index.html"
 $html = [System.IO.File]::ReadAllText($indexPath, [System.Text.Encoding]::UTF8)
 $html = [regex]::Replace($html, 'downloads/betterflix-\d+\.\d+\.\d+\.apk', "downloads/$apkName")
 $html = [regex]::Replace($html, 'Android 8\+ · [\d.,]+&nbsp;MB', "Android 8+ · $sizeMb&nbsp;MB")
+# The visible labels, not just the href: button text and the stats card.
+$html = [regex]::Replace($html, '(Download APK · )\d+\.\d+\.\d+', "`${1}$Version")
+$html = [regex]::Replace($html, '(<div class="stat"><strong>)\d+\.\d+\.\d+(</strong><span>android release)', "`${1}$Version`${2}")
 [System.IO.File]::WriteAllText($indexPath, $html, $utf8NoBom)
 
 Write-Host "Android $Version published locally ($apkName, $sizeMb MB)."
