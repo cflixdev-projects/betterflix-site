@@ -1,6 +1,6 @@
 {
-    "version":  "1.1.41",
-    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.41.exe",
-    "sha256":  "6251a37986ceba4f493e90e7ba15b42399bdb29344f1f9b48966c7b15e54e51b",
-    "changelog":  "Background blur is back with matching 8px rounded corners"
+    "version":  "1.1.42",
+    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.42.exe",
+    "sha256":  "b2ca9600532daa10961a525321963172d0bcd97a875ca587ecdd385f0f37dd70",
+    "changelog":  "Rolled back to the 1.1.39 design"
 }
