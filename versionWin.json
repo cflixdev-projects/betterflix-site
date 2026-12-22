@@ -1,6 +1,6 @@
 {
-    "version":  "1.1.35",
-    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.35.exe",
-    "sha256":  "9a18efd3db01d3ca229dad27ffefece37e9f5c7537866f1758325269f0932a8d",
-    "changelog":  "+S button, narrower card, rounded glass corners Registration fixed, changeable in Settings Missing artwork is restored from history"
+    "version":  "1.1.36",
+    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.36.exe",
+    "sha256":  "dffd68a0d7f9c669851b34f9cb7b6872fd50e302842f8b10130deef94c0d8030",
+    "changelog":  "+S styled like the others, short S/E label, real rounded blur New default Ctrl+Alt+B, warns when the combo is taken"
 }
