@@ -1,5 +1,5 @@
 {
-    "updated":  "2026-12-22T14:13:15Z",
+    "updated":  "2026-12-22T14:22:59Z",
     "note":  "Known BetterFlix builds. status: active = normal, deprecated = works but nudges to update, blocked = app shows the message and exits. Builds not listed here are treated as active.",
     "announcement":  {
                          "id":  "ann-none",
@@ -17,6 +17,18 @@
                      },
     "builds":  [
                    {
+                       "id":  "android-1.1.20",
+                       "platform":  "android",
+                       "version":  "1.1.20",
+                       "versionCode":  31,
+                       "file":  "downloads/betterflix-1.1.20.apk",
+                       "sha256":  "D70ADB3FFC1E6A9C1A4F864781893AD49973AAF02A89F24DE53A28CD07EDD748",
+                       "released":  "2026-12-22",
+                       "status":  "active",
+                       "message":  "",
+                       "changelog":  "Overlay: Title and episode centered on the poster inside the card"
+                   },
+                   {
                        "id":  "android-1.1.19",
                        "platform":  "android",
                        "version":  "1.1.19",
@@ -24,8 +36,8 @@
                        "file":  "downloads/betterflix-1.1.19.apk",
                        "sha256":  "E2E849E826EE8AC3AC6C0F6851D9079B6341B2D2A57D896086BCAE677EF2CB5C",
                        "released":  "2026-12-22",
-                       "status":  "active",
-                       "message":  "",
+                       "status":  "deprecated",
+                       "message":  "Neue Version verfügbar (1.1.20). Bitte aktualisieren.",
                        "changelog":  "Widget: Title and episode centered on the poster"
                    },
                    {
