@@ -1,5 +1,5 @@
 {
-    "updated":  "2026-12-22T15:36:39Z",
+    "updated":  "2026-12-22T15:45:05Z",
     "note":  "Known BetterFlix builds. status: active = normal, deprecated = works but nudges to update, blocked = app shows the message and exits. Builds not listed here are treated as active.",
     "announcement":  {
                          "id":  "ann-none",
@@ -17,6 +17,17 @@
                      },
     "builds":  [
                    {
+                       "id":  "windows-1.1.41",
+                       "platform":  "windows",
+                       "version":  "1.1.41",
+                       "versionCode":  1014100,
+                       "file":  "downloads/BetterFlix-Setup-1.1.41.exe",
+                       "sha256":  "6251A37986CEBA4F493E90E7BA15B42399BDB29344F1F9B48966C7B15E54E51B",
+                       "released":  "2026-12-22",
+                       "status":  "active",
+                       "message":  ""
+                   },
+                   {
                        "id":  "windows-1.1.40",
                        "platform":  "windows",
                        "version":  "1.1.40",
@@ -24,8 +35,8 @@
                        "file":  "downloads/BetterFlix-Setup-1.1.40.exe",
                        "sha256":  "88F9CD07D39E453845D19B1E78A3A842385AE5AAC9F196E79DC66DEF4A555AE2",
                        "released":  "2026-12-22",
-                       "status":  "active",
-                       "message":  ""
+                       "status":  "deprecated",
+                       "message":  "Neue Version verfügbar (1.1.41). Bitte aktualisieren."
                    },
                    {
                        "id":  "windows-1.1.39",

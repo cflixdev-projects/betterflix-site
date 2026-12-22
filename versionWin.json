@@ -1,6 +1,6 @@
 {
-    "version":  "1.1.40",
-    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.40.exe",
-    "sha256":  "88f9cd07d39e453845d19b1e78a3a842385ae5aac9f196e79dc66def4a555ae2",
-    "changelog":  "Even 22px rounded corners and a painted glass fill that matches the border"
+    "version":  "1.1.41",
+    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.41.exe",
+    "sha256":  "6251a37986ceba4f493e90e7ba15b42399bdb29344f1f9b48966c7b15e54e51b",
+    "changelog":  "Background blur is back with matching 8px rounded corners"
 }
