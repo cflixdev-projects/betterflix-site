@@ -1,5 +1,5 @@
 {
-    "updated":  "2026-12-22T13:53:54Z",
+    "updated":  "2026-12-22T14:01:18Z",
     "note":  "Known BetterFlix builds. status: active = normal, deprecated = works but nudges to update, blocked = app shows the message and exits. Builds not listed here are treated as active.",
     "announcement":  {
                          "id":  "ann-none",
@@ -17,6 +17,18 @@
                      },
     "builds":  [
                    {
+                       "id":  "android-1.1.17",
+                       "platform":  "android",
+                       "version":  "1.1.17",
+                       "versionCode":  28,
+                       "file":  "downloads/betterflix-1.1.17.apk",
+                       "sha256":  "4DBD16486045D3159FB8015198210AE175DED4F8AD4438A04FD8FC7E6CF2233B",
+                       "released":  "2026-12-22",
+                       "status":  "active",
+                       "message":  "",
+                       "changelog":  "Overlay: Centered card text, drag to the bottom edge to turn it off\nWidget: Narrower, 3-column layout"
+                   },
+                   {
                        "id":  "android-1.1.16",
                        "platform":  "android",
                        "version":  "1.1.16",
@@ -24,8 +36,8 @@
                        "file":  "downloads/betterflix-1.1.16.apk",
                        "sha256":  "54AE4A051EB3DD622B4BAC67916740B40B0A8D3CFE5F3E315CEDA17E83595CC7",
                        "released":  "2026-12-22",
-                       "status":  "active",
-                       "message":  "",
+                       "status":  "deprecated",
+                       "message":  "Neue Version verfügbar (1.1.17). Bitte aktualisieren.",
                        "changelog":  "Widget: Requests fewer cells, so no extra space around it"
                    },
                    {
