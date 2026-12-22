@@ -1,6 +1,6 @@
 {
-    "version":  "1.1.37",
-    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.37.exe",
-    "sha256":  "9e3881c8dbe4733e42b4fdd464815f4223706b1638a6794f5bb6c083729734e6",
-    "changelog":  "Bigger poster, X at the top right, Ctrl+X closes it Work app-wide while the card is open"
+    "version":  "1.1.38",
+    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.38.exe",
+    "sha256":  "dabcf14a689412d2caab5dafc0891f00247a5e4f70110d4600f3f7c4e579ea8e",
+    "changelog":  "+SeEp label, rounder corners"
 }
