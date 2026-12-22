@@ -1,5 +1,5 @@
 {
-    "updated":  "2026-12-22T13:51:03Z",
+    "updated":  "2026-12-22T13:51:07Z",
     "note":  "Known BetterFlix builds. status: active = normal, deprecated = works but nudges to update, blocked = app shows the message and exits. Builds not listed here are treated as active.",
     "announcement":  {
                          "id":  "ann-none",
@@ -16,6 +16,18 @@
                          "dismissible":  true
                      },
     "builds":  [
+                   {
+                       "id":  "android-1.1.15",
+                       "platform":  "android",
+                       "version":  "1.1.15",
+                       "versionCode":  26,
+                       "file":  "downloads/betterflix-1.1.15.apk",
+                       "sha256":  "41B659CF358CA194825F1AE7BB60E918A865BEAD3DC6318A50B0BF1C17C7A26F",
+                       "released":  "2026-12-22",
+                       "status":  "active",
+                       "message":  "",
+                       "changelog":  "Overlay: One glass background for button and card, slightly more visible when idle"
+                   },
                    {
                        "id":  "windows-1.1.38",
                        "platform":  "windows",
@@ -35,8 +47,8 @@
                        "file":  "downloads/betterflix-1.1.14.apk",
                        "sha256":  "D99CD1C8A9FCFFE03DEDC64DF40C267DC4AF99E61EF535937ACDD0C772B9FF95",
                        "released":  "2026-12-22",
-                       "status":  "active",
-                       "message":  "",
+                       "status":  "deprecated",
+                       "message":  "Neue Version verfügbar (1.1.15). Bitte aktualisieren.",
                        "changelog":  "Widget: Poster with proper ratio, +SeEp button"
                    },
                    {
