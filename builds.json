@@ -1,5 +1,5 @@
 {
-    "updated":  "2026-12-23T13:16:14Z",
+    "updated":  "2026-12-23T21:39:01Z",
     "note":  "Known BetterFlix builds. status: active = normal, deprecated = works but nudges to update, blocked = app shows the message and exits. Builds not listed here are treated as active.",
     "announcement":  {
                          "id":  "ann-none",
@@ -16,6 +16,18 @@
                          "dismissible":  true
                      },
     "builds":  [
+                   {
+                       "id":  "android-1.1.22",
+                       "platform":  "android",
+                       "version":  "1.1.22",
+                       "versionCode":  33,
+                       "file":  "downloads/betterflix-1.1.22.apk",
+                       "sha256":  "63E7E1756D1AF81F3588FF91134281C812FF6E4D138AABC5E207D9CBFC73001D",
+                       "released":  "2026-12-23",
+                       "status":  "active",
+                       "message":  "",
+                       "changelog":  "Watch-Card: Idle opacity cycles 5/10/15 % (10 % default, remembered) and inner buttons are less round"
+                   },
                    {
                        "id":  "windows-1.1.43",
                        "platform":  "windows",
@@ -35,8 +47,8 @@
                        "file":  "downloads/betterflix-1.1.21.apk",
                        "sha256":  "020591CA9E775F3523F5F8BE7057D3D29860E49542D27826291B1B6E27F9EC67",
                        "released":  "2026-12-23",
-                       "status":  "active",
-                       "message":  "",
+                       "status":  "deprecated",
+                       "message":  "Neue Version verfügbar (1.1.22). Bitte aktualisieren.",
                        "changelog":  "Watch-Card: Floating button stays visible when idle (at least 15%)"
                    },
                    {
