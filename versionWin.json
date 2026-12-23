@@ -1,6 +1,6 @@
 {
-    "version":  "1.1.42",
-    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.42.exe",
-    "sha256":  "b2ca9600532daa10961a525321963172d0bcd97a875ca587ecdd385f0f37dd70",
-    "changelog":  "Rolled back to the 1.1.39 design"
+    "version":  "1.1.43",
+    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.43.exe",
+    "sha256":  "ce301731747888bd05a9e0add334491dc104b7b01c679f9e280b954a78387d3f",
+    "changelog":  "Can be dragged anywhere again and inner corners are less round"
 }
