@@ -1,6 +1,6 @@
 {
-    "version":  "1.1.43",
-    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.43.exe",
-    "sha256":  "ce301731747888bd05a9e0add334491dc104b7b01c679f9e280b954a78387d3f",
-    "changelog":  "Can be dragged anywhere again and inner corners are less round"
+    "version":  "1.1.44",
+    "download_url":  "https://cflixdev-projects.github.io/betterflix-site/downloads/BetterFlix-Setup-1.1.44.exe",
+    "sha256":  "25bd7e8cc38ccab0c1db84d60ec67ebdcbcda10f238f06851cb9cf16fc90e34c",
+    "changelog":  "App checks for new versions while running, not only at launch Closing the main window also closes the floating card"
 }
